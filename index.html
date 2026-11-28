@@ -17,7 +17,7 @@
 <link rel="preload" href="assets/fonts/source-sans-3-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=2026.11.22-dusk-1">
-<link rel="stylesheet" href="assets/css/theme-v4.css?v=2026.11.28-app-1">
+<link rel="stylesheet" href="assets/css/theme-v4.css?v=2026.11.28-hero-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SPLA · São Paulo Languages Academy">
 <meta property="og:locale" content="pt_BR">
@@ -32,6 +32,7 @@
 <meta name="twitter:description" content="Escola de idiomas nascida em São Paulo. Você treina o inglês das cenas reais do seu trabalho, conversando por voz com a Sophia, tutora de IA, e sai falando. Do zero à fluência profissional.">
 <meta name="twitter:image" content="https://splacademy.com.br/assets/img/og.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["EducationalOrganization", "LocalBusiness"], "name": "SPLA · São Paulo Languages Academy", "url": "https://splacademy.com.br/", "logo": "https://splacademy.com.br/assets/img/icon-512.png", "image": "https://splacademy.com.br/assets/img/og.png", "email": "contact@splacademy.com.br", "telephone": "+55 11 98178-3554", "address": {"@type": "PostalAddress", "streetAddress": "Av. Paulista, 1106, Sala 01, Andar 16", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "01310-914", "addressCountry": "BR"}, "parentOrganization": {"@type": "Organization", "name": "SIIN ANALYTICS SISTEMAS INFORMATICOS LTDA", "url": "https://siincompany.com", "taxID": "54.575.722/0001-01"}, "areaServed": "BR", "inLanguage": ["pt-BR", "en"]}</script>
+<link rel="preload" as="image" type="image/avif" imagesrcset="assets/media/hero/cidade-768.avif 768w, assets/media/hero/cidade-1280.avif 1280w, assets/media/hero/cidade-1920.avif 1920w, assets/media/hero/cidade-2560.avif 2560w, assets/media/hero/cidade-3840.avif 3840w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" href="assets/media/entrada-16x9-poster.jpg" media="(min-width: 800px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/media/entrada-9x16-poster.jpg" media="(max-width: 799px)" fetchpriority="high">
 </head>
@@ -74,12 +75,39 @@
     loop();
     setTimeout(function () { box.remove(); }, 720);
   }
+  function slowNet() {
+    var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!c) return false;
+    if (c.saveData) return true;
+    if (c.effectiveType === 'slow-2g' || c.effectiveType === '2g') return true;
+    if (typeof c.downlink === 'number' && c.downlink > 0 && c.downlink < 0.7) return true;
+    return false;
+  }
+  function armHero(v) {
+    if (!v || v.dataset.armed || reduce || slowNet()) return;
+    v.dataset.armed = '1';
+    v.preload = 'metadata';
+    [['assets/media/cidade-loop.webm', 'video/webm'], ['assets/media/cidade-loop.mp4', 'video/mp4']].forEach(function (pair) {
+      var s = document.createElement('source');
+      s.src = pair[0];
+      s.type = pair[1];
+      v.appendChild(s);
+    });
+    v.addEventListener('playing', function () { v.classList.add('is-on'); });
+    v.load();
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { v.classList.remove('is-on'); });
+  }
   function loop() {
     var start = function () {
       hero = document.querySelector('.hero__video');
-      if (!hero || reduce) return;
-      var p = hero.play();
-      if (p && p.catch) p.catch(function () {});
+      if (!hero) return;
+      var still = document.querySelector('.hero__still img');
+      var go = function () { armHero(hero); };
+      if (still && !still.complete) {
+        still.addEventListener('load', go, { once: true });
+        still.addEventListener('error', go, { once: true });
+      } else go();
     };
     if (document.querySelector('.hero__video')) start();
     else document.addEventListener('DOMContentLoaded', start);
@@ -131,10 +159,12 @@
 
 <section class="hero hero--city">
 <div class="hero__media" aria-hidden="true">
-    <video class="hero__video" muted loop playsinline poster="assets/media/cidade-loop-poster.jpg" preload="none">
-      <source src="assets/media/cidade-loop.webm" type="video/webm">
-      <source src="assets/media/cidade-loop.mp4" type="video/mp4">
-    </video>
+    <picture class="hero__still">
+      <source type="image/avif" srcset="assets/media/hero/cidade-768.avif 768w, assets/media/hero/cidade-1280.avif 1280w, assets/media/hero/cidade-1920.avif 1920w, assets/media/hero/cidade-2560.avif 2560w, assets/media/hero/cidade-3840.avif 3840w" sizes="100vw">
+      <source type="image/webp" srcset="assets/media/hero/cidade-768.webp 768w, assets/media/hero/cidade-1280.webp 1280w, assets/media/hero/cidade-1920.webp 1920w, assets/media/hero/cidade-2560.webp 2560w, assets/media/hero/cidade-3840.webp 3840w" sizes="100vw">
+      <img src="assets/media/hero/cidade-1280.jpg" srcset="assets/media/hero/cidade-768.jpg 768w, assets/media/hero/cidade-1280.jpg 1280w, assets/media/hero/cidade-1920.jpg 1920w, assets/media/hero/cidade-2560.jpg 2560w, assets/media/hero/cidade-3840.jpg 3840w" sizes="100vw" alt="" width="3840" height="6826" fetchpriority="high">
+    </picture>
+    <video class="hero__video" muted loop playsinline preload="none"></video>
   </div>
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="hero__floor" aria-hidden="true"></div>
