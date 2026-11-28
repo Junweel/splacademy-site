@@ -113,16 +113,16 @@ a:hover { text-decoration-color: #F5C518; }
 .hero--city .call__media video { opacity: 0; }
 .hero--city .call__phone {
   background-color: #0c1422;
-  background-image: url("../media/hero/cidade-768.webp");
+  background-image: url("../media/hero/paulista-mobile-768.webp");
   background-image: -webkit-image-set(
-    url("../media/hero/cidade-768.avif") type("image/avif"),
-    url("../media/hero/cidade-768.webp") type("image/webp")
+    url("../media/hero/paulista-mobile-768.avif") type("image/avif"),
+    url("../media/hero/paulista-mobile-768.webp") type("image/webp")
   );
   background-image: image-set(
-    url("../media/hero/cidade-768.avif") type("image/avif"),
-    url("../media/hero/cidade-768.webp") type("image/webp")
+    url("../media/hero/paulista-mobile-768.avif") type("image/avif"),
+    url("../media/hero/paulista-mobile-768.webp") type("image/webp")
   );
-  background-position: center 40%;
+  background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
 }
@@ -131,9 +131,9 @@ a:hover { text-decoration-color: #F5C518; }
 .hero--city .hero__floor { position: absolute; inset: 0; }
 .hero--city .hero__media {
   z-index: 0;
-  background-color: #3c5179;
-  background-image: url("../media/hero/cidade-lqip.webp");
-  background-position: center 34%;
+  background-color: #1e1e29;
+  background-image: url("../media/hero/paulista-desktop-lqip.webp");
+  background-position: 36% center;
   background-size: cover;
   background-repeat: no-repeat;
 }
@@ -144,7 +144,16 @@ a:hover { text-decoration-color: #F5C518; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 34%;
+  object-position: 36% center;
+}
+@media (orientation: portrait) {
+  .hero--city .hero__media {
+    background-image: url("../media/hero/paulista-mobile-lqip.webp");
+    background-position: center center;
+  }
+  .hero--city .hero__still,
+  .hero--city .hero__still img,
+  .hero--city .hero__video { object-position: center center; }
 }
 .hero--city .hero__video {
   position: relative;
@@ -152,7 +161,7 @@ a:hover { text-decoration-color: #F5C518; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 34%;
+  object-position: 36% center;
   opacity: 0;
 }
 .hero--city .hero__video.is-on { opacity: 1; }
@@ -160,7 +169,7 @@ a:hover { text-decoration-color: #F5C518; }
   z-index: 1;
   background:
     linear-gradient(180deg, rgba(7, 11, 20, .5) 0%, rgba(7, 11, 20, .12) 30%, rgba(7, 11, 20, .28) 55%, rgba(7, 11, 20, .82) 80%, #070B14 100%),
-    linear-gradient(90deg, rgba(7, 11, 20, .55) 0%, rgba(7, 11, 20, .05) 58%);
+    linear-gradient(90deg, rgba(7, 11, 20, .62) 0%, rgba(7, 11, 20, .28) 28%, rgba(7, 11, 20, .04) 58%);
   pointer-events: none;
 }
 .hero--city .hero__floor {
