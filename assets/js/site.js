@@ -419,7 +419,7 @@ const AGENT = [
   ['ok', '✓ pronúncia   “th” em three e think'],
   ['ok', '✓ conversa    daily com a Sophia'],
   ['hl', '→ foco de correção: -s na 3ª pessoa'],
-  ['p', '→ sessão pronta · 20–30 min · tamo junto']
+  ['p', '→ sessão pronta · 20 a 30 min · tamo junto']
 ];
 $$('[data-agent]').forEach(a => {
   const body = $('[data-agent-body]', a); let started = false, vis = false;
@@ -527,7 +527,6 @@ const DIALOGS = window.SPLA_DIALOGS || [];
 if (call && DIALOGS.length) (() => {
   const lip = $('.call__vid', call), vids = lip ? [lip] : [], subs = $('[data-call-subs]', call), tag = $('[data-call-tag]', call);
   const dots = $('[data-call-dots]', call), pbtn = $('[data-call-pause]', call), clock = $('[data-call-time]', call);
-  const wave = $('[data-call-wave]', call), wctx = wave?.getContext('2d');
   const DUR = { q0: 2690, q1: 2120, q2: 2350, q3: 2430, q4: 2770, q5: 3240, r0: 3630, r1: 3710, r2: 2770, r3: 3000, r4: 2850, r5: 3470 };
   const sbtn = $('[data-call-sound]', call); let sound = false;
   // fala da Sophia: com som, toca o vídeo com lip-sync (voz+boca juntos); sem som, só a legenda sobre a foto parada
@@ -602,24 +601,6 @@ if (call && DIALOGS.length) (() => {
   if (pbtn) setP(userPaused);
   onView(call, v => (offscreen = !v));
   setInterval(() => { if (!paused()) { secs++; clock.textContent = String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0'); } }, 1000);
-  // ondas de voz
-  if (wctx && !reduced()) {
-    const bars = 44; const hs = new Array(bars).fill(0); let t = 0;
-    const draw = () => {
-      if (!paused()) {
-        t += .016; const W = wave.width, H = wave.height, bw = W / bars;
-        wctx.clearRect(0, 0, W, H);
-        wctx.fillStyle = VOICE.who === 'you' ? '#F5C518' : '#FFFFFF';
-        for (let k = 0; k < bars; k++) {
-          const tgt = VOICE.level * (.25 + .75 * Math.abs(Math.sin(k * .7 + t * 11) * Math.cos(k * .23 - t * 5))) + .06;
-          hs[k] = lerp(hs[k], tgt, .3); const h = Math.max(2, hs[k] * H);
-          wctx.globalAlpha = .55 + .45 * hs[k]; wctx.fillRect(k * bw + bw * .25, (H - h) / 2, bw * .5, h);
-        }
-      }
-      requestAnimationFrame(draw);
-    };
-    requestAnimationFrame(draw);
-  }
   // começa depois do carregamento para não competir com o LCP
   const start = () => { loop(); };
   if (reduced()) loop(); else if (d.readyState === 'complete') setTimeout(start, 400); else addEventListener('load', () => setTimeout(start, 400), { once: true });

@@ -366,7 +366,21 @@ th { background: #10192A; color: #C5D0DE; }
 .float { background: rgba(16, 25, 42, .86); color: #F3EBDD; border-color: rgba(245, 197, 24, .28); }
 .voice-btn { background: #152033; color: #F3EBDD; border-color: rgba(255, 255, 255, .16); }
 .voice-btn[aria-pressed="true"] { background: #F5C518; color: #1A1408; border-color: #F5C518; }
-.call__wave { display: none !important; }
+.tile--dur b {
+  font-size: clamp(1.7rem, 4.2vw, 2.7rem);
+  letter-spacing: -.04em;
+  line-height: 1.05;
+}
+@media (max-width: 900px) {
+  .cp-show:hover,
+  .cp-show:focus-within,
+  .cp-show.is-open { min-height: 320px; }
+}
+@media (max-width: 600px) {
+  .cp-show:hover,
+  .cp-show:focus-within,
+  .cp-show.is-open { min-height: 480px; }
+}
 video.lip { opacity: 0 !important; }
 
 .hsteps:not(.is-pinned) .hsteps__track { background: transparent; }
