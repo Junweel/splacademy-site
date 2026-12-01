@@ -112,26 +112,64 @@ a:hover { text-decoration-color: #F5C518; }
 .hero--city .call__media img,
 .hero--city .call__media video { opacity: 0; }
 .hero--city .call__phone {
-  background: #0c1422 url("../media/cidade-loop-poster.jpg") center 40% / cover no-repeat;
+  background-color: #0c1422;
+  background-image: url("../media/hero/paulista-mobile-768.webp");
+  background-image: -webkit-image-set(
+    url("../media/hero/paulista-mobile-768.avif") type("image/avif"),
+    url("../media/hero/paulista-mobile-768.webp") type("image/webp")
+  );
+  background-image: image-set(
+    url("../media/hero/paulista-mobile-768.avif") type("image/avif"),
+    url("../media/hero/paulista-mobile-768.webp") type("image/webp")
+  );
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 .hero--city .hero__media,
 .hero--city .hero__shade,
 .hero--city .hero__floor { position: absolute; inset: 0; }
 .hero--city .hero__media {
   z-index: 0;
-  background: #070B14 url("../media/cidade-loop-poster.jpg") center 34% / cover no-repeat;
+  background-color: #1e1e29;
+  background-image: url("../media/hero/paulista-desktop-lqip.webp");
+  background-position: 36% center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
-.hero--city .hero__video {
+.hero--city .hero__still,
+.hero--city .hero__still img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 34%;
+  object-position: 36% center;
 }
+@media (orientation: portrait) {
+  .hero--city .hero__media {
+    background-image: url("../media/hero/paulista-mobile-lqip.webp");
+    background-position: center center;
+  }
+  .hero--city .hero__still,
+  .hero--city .hero__still img,
+  .hero--city .hero__video { object-position: center center; }
+}
+.hero--city .hero__video {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 36% center;
+  opacity: 0;
+}
+.hero--city .hero__video.is-on { opacity: 1; }
 .hero--city .hero__shade {
   z-index: 1;
   background:
     linear-gradient(180deg, rgba(7, 11, 20, .5) 0%, rgba(7, 11, 20, .12) 30%, rgba(7, 11, 20, .28) 55%, rgba(7, 11, 20, .82) 80%, #070B14 100%),
-    linear-gradient(90deg, rgba(7, 11, 20, .55) 0%, rgba(7, 11, 20, .05) 58%);
+    linear-gradient(90deg, rgba(7, 11, 20, .62) 0%, rgba(7, 11, 20, .28) 28%, rgba(7, 11, 20, .04) 58%);
   pointer-events: none;
 }
 .hero--city .hero__floor {
@@ -366,7 +404,21 @@ th { background: #10192A; color: #C5D0DE; }
 .float { background: rgba(16, 25, 42, .86); color: #F3EBDD; border-color: rgba(245, 197, 24, .28); }
 .voice-btn { background: #152033; color: #F3EBDD; border-color: rgba(255, 255, 255, .16); }
 .voice-btn[aria-pressed="true"] { background: #F5C518; color: #1A1408; border-color: #F5C518; }
-.call__wave { display: none !important; }
+.tile--dur b {
+  font-size: clamp(1.7rem, 4.2vw, 2.7rem);
+  letter-spacing: -.04em;
+  line-height: 1.05;
+}
+@media (max-width: 900px) {
+  .cp-show:hover,
+  .cp-show:focus-within,
+  .cp-show.is-open { min-height: 320px; }
+}
+@media (max-width: 600px) {
+  .cp-show:hover,
+  .cp-show:focus-within,
+  .cp-show.is-open { min-height: 480px; }
+}
 video.lip { opacity: 0 !important; }
 
 .hsteps:not(.is-pinned) .hsteps__track { background: transparent; }
