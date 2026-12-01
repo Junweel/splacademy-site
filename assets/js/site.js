@@ -417,7 +417,7 @@ const AGENT = [
   ['ok', '✓ novo        “flag a risk” · “push back”'],
   ['ok', '✓ gramática   he / she / it + -s'],
   ['ok', '✓ pronúncia   “th” em three e think'],
-  ['ok', '✓ conversa    daily com a Sophia'],
+  ['ok', '✓ conversa    daily com a Marie'],
   ['hl', '→ foco de correção: -s na 3ª pessoa'],
   ['p', '→ sessão pronta · 20 a 30 min · tamo junto']
 ];
@@ -521,7 +521,7 @@ $$('[data-voice]').forEach(b => b.addEventListener('click', e => {
 // clique no botão não deve arrastar o carrossel
 $$('[data-voice]').forEach(b => b.addEventListener('pointerdown', e => e.stopPropagation()));
 
-/* ---------- tela de chamada da Sophia (vídeo + legenda ao vivo) ---------- */
+/* ---------- tela de chamada da Marie (vídeo + legenda ao vivo) ---------- */
 const call = $('[data-call]');
 const DIALOGS = window.SPLA_DIALOGS || [];
 if (call && DIALOGS.length) (() => {
@@ -529,7 +529,7 @@ if (call && DIALOGS.length) (() => {
   const dots = $('[data-call-dots]', call), pbtn = $('[data-call-pause]', call), clock = $('[data-call-time]', call);
   const DUR = { q0: 2690, q1: 2120, q2: 2350, q3: 2430, q4: 2770, q5: 3240, r0: 3630, r1: 3710, r2: 2770, r3: 3000, r4: 2850, r5: 3470 };
   const sbtn = $('[data-call-sound]', call); let sound = false;
-  // fala da Sophia: com som, toca o vídeo com lip-sync (voz+boca juntos); sem som, só a legenda sobre a foto parada
+  // fala da Marie: com som, toca o vídeo com lip-sync (voz+boca juntos); sem som, só a legenda sobre a foto parada
   const line = async (key, p, my) => {
     const ms = DUR[key] || 3000;
     if (sound && my === run) { const v = voxPlay('hero-' + key, null, null, lip); await Promise.all([v, reveal(p, ms - 200, my, 'sophia')]); if (my !== run) throw 0; }
@@ -564,18 +564,18 @@ if (call && DIALOGS.length) (() => {
   const who = n => `<b class="who">${n}</b>`;
   function staticScene(s) {
     subs.innerHTML = '';
-    push('', who('Sophia') + esc(s.sophia));
+    push('', who('Marie') + esc(s.sophia));
     const y = push('sub--you', who(T.you || 'Você') + youHTML(s)); $$('ins', y).forEach(x => (x.hidden = false)); $$('.w', y).forEach(w => w.classList.add('on'));
-    push('sub--tip', `<b>${T.tipLabel || 'Dica da Sophia'}:</b> ${s.tip}`);
+    push('sub--tip', `<b>${T.tipLabel || 'Dica da Marie'}:</b> ${s.tip}`);
     $$('.sub', subs).forEach(x => x.classList.remove('sub--old'));
   }
   function mark() { $$('button', dots).forEach((b, n) => b.setAttribute('aria-pressed', n === i)); tag.textContent = DIALOGS[i].tag; }
   async function scene(my) {
     const s = DIALOGS[i]; mark();
-    await sleep(350, my); { const p = push('', who('Sophia') + words(s.sophia)); await line('q' + i, p, my); }
+    await sleep(350, my); { const p = push('', who('Marie') + words(s.sophia)); await line('q' + i, p, my); }
     await sleep(350, my); { const p = push('sub--you', who(T.you || 'Você') + youHTML(s)); await reveal(p, 3300, my, 'you'); }
-    await sleep(300, my); { const p = push('', who('Sophia') + words(s.reply)); await line('r' + i, p, my); }
-    await sleep(250, my); push('sub--tip', `<b>${T.tipLabel || 'Dica da Sophia'}:</b> ${s.tip}`);
+    await sleep(300, my); { const p = push('', who('Marie') + words(s.reply)); await line('r' + i, p, my); }
+    await sleep(250, my); push('sub--tip', `<b>${T.tipLabel || 'Dica da Marie'}:</b> ${s.tip}`);
     await sleep(2600, my);
   }
   async function loop() {
@@ -634,7 +634,7 @@ if (diag) {
   diag.addEventListener('change', upd); upd();
 }
 
-/* ---------- Pergunte à Sophia (roteirizado, sem IA externa) ---------- */
+/* ---------- Pergunte à Marie (roteirizado, sem IA externa) ---------- */
 const FAQ = (window.SPLA_FAQ || []).map(f => ({ ...f, a: f.a.split('{{root}}').join(BASE) }));
 const fab = $('.sophia-fab'), panel = $('#sophia');
 if (fab && panel && FAQ.length) {
@@ -676,7 +676,7 @@ if (fab && panel && FAQ.length) {
   }
   const open = v => {
     fab.setAttribute('aria-expanded', v); panel.classList.toggle('is-open', v); panel.setAttribute('aria-hidden', !v);
-    if (v) { if (!greeted) { greeted = true; answer({ a: T.spHello || 'Oi! Eu sou a Sophia.', next: [] }); } setTimeout(() => input.focus(), 60); }
+    if (v) { if (!greeted) { greeted = true; answer({ a: T.spHello || 'Oi! Eu sou a Marie.', next: [] }); } setTimeout(() => input.focus(), 60); }
     else fab.focus();
   };
   fab.addEventListener('click', () => open(true));
