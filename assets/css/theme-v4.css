@@ -552,6 +552,7 @@ html.intro-go .hero--city .hero__copy > .eyebrow { --in: .3s; }
 html.intro-go .hero--city .hero__copy > .lead { --in: .75s; }
 html.intro-go .hero--city .hero__copy > .sci-strip { --in: .9s; }
 html.intro-go .hero--city .hero__copy > .btns { --in: 1.05s; }
+html.intro-go .hero--city .hero__copy > .prelaunch { --in: 1.12s; }
 html.intro-go .hero--city .hero__copy > .chips { --in: 1.2s; }
 html.intro-go .hero--city .call { --in: .7s; }
 html.intro-go .hero__cue { --in: 1.6s; }
@@ -632,3 +633,12 @@ html.intro-go .hero__cue { --in: 1.6s; }
 .scene-list li q { color: #F3EBDD; }
 tbody th { color: #F5C518; }
 .trio figcaption { background: rgba(7, 11, 20, .78); color: #F3EBDD; border: 1px solid rgba(245, 197, 24, .4); }
+
+/* Pré-lançamento junto ao primeiro botão da home (auditoria #069, G4) */
+.prelaunch { margin: 14px 0 0; max-width: 34rem; font-size: .9rem; line-height: 1.5; color: #E6DCCB; }
+.prelaunch b { color: #F5C518; }
+
+/* Seletor EN: deixa claro que a versão em inglês é uma prévia limitada (auditoria #069, G5) */
+.lang a[hreflang="en"] { display: inline-flex; align-items: baseline; gap: 3px; }
+.lang__tag { font-size: .58em; font-weight: 600; letter-spacing: .02em; text-transform: lowercase; opacity: .8; }
+.notice-limited { max-width: 40rem; margin: 0 auto 18px; padding: 10px 14px; border-radius: 10px; background: rgba(245, 197, 24, .14); border: 1px solid rgba(245, 197, 24, .45); font-size: .95rem; }
