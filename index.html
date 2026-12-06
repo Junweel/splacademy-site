@@ -38,6 +38,7 @@
 <body>
 <div class="entrada" id="entrada">
   <picture class="entrada__poster" aria-hidden="true">
+    <source media="(min-width: 800px) and (orientation: landscape)" srcset="assets/media/entrada-v2-poster-wide.jpg">
     <source media="(min-width: 800px)" srcset="assets/media/entrada-v2-poster-1080.jpg">
     <img src="assets/media/entrada-v2-poster-720.jpg" alt="" width="720" height="1280" fetchpriority="high" decoding="sync">
   </picture>
@@ -86,9 +87,10 @@
   var skip = box.querySelector('.entrada__skip');
   var brand = box.querySelector('.entrada__brand');
   var closed = false, focused = false;
-  /* Tela larga usa o arquivo 1080; celular usa o 720, mais leve. */
+  /* Computador (tela larga) usa o 16:9; tablet em pé usa o vertical 1080; celular usa o 720, mais leve. */
   var big = window.matchMedia('(min-width: 800px)').matches;
-  var base = 'assets/media/entrada-v2-' + (big ? '1080' : '720');
+  var wide = big && window.matchMedia('(orientation: landscape)').matches;
+  var base = 'assets/media/entrada-v2-' + (wide ? 'wide' : big ? '1080' : '720');
   [['.webm', 'video/webm'], ['.mp4', 'video/mp4']].forEach(function (p) {
     var s = document.createElement('source'); s.src = base + p[0]; s.type = p[1]; vid.appendChild(s);
   });
