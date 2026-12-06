@@ -502,6 +502,7 @@ html.has-entrada, html.has-entrada body { overflow: hidden; }
 .entrada.is-out.is-fast .entrada__poster,
 .entrada.is-out.is-fast .entrada__veil { transition-duration: .6s; }
 .entrada.is-out.is-fast .entrada__logo { transition: opacity .4s ease; transform: none !important; }
+.entrada__skip:focus-visible { opacity: 1; }
 .entrada__skip {
   position: absolute;
   z-index: 3;
@@ -529,7 +530,7 @@ html.intro-pending .top { translate: 0 -100%; opacity: 0; }
 html.intro-pending .hero--city .hero__media { filter: blur(14px) brightness(.7); scale: 1.06; }
 html.intro-pending .hero--city .hero__copy > :not(h1),
 html.intro-pending .hero--city .call,
-html.intro-pending .hero__cue { opacity: 0; translate: 0 36px; }
+html.intro-pending .hero__cue { opacity: 0; translate: 0 36px; visibility: hidden; }
 html.intro-pending .hero--city .call { translate: 0 64px; }
 html.intro-go .top { translate: 0 0; opacity: 1; transition: translate .9s cubic-bezier(.22, 1, .36, 1) .25s, opacity .6s ease .25s; }
 html.intro-go .hero--city .hero__media { filter: none; scale: 1; transition: filter 1.6s cubic-bezier(.22, 1, .36, 1), scale 2s cubic-bezier(.22, 1, .36, 1); }
@@ -538,6 +539,7 @@ html.intro-go .hero--city .call,
 html.intro-go .hero__cue {
   opacity: 1;
   translate: 0 0;
+  visibility: visible;
   transition: opacity .8s ease var(--in, .3s), translate 1s cubic-bezier(.22, 1, .36, 1) var(--in, .3s);
 }
 html.intro-go .hero--city .hero__copy > .eyebrow { --in: .3s; }
