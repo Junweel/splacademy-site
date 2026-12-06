@@ -340,15 +340,25 @@ $$('[data-carousel]').forEach(car => {
   const off = i => items[i].offsetLeft - items[0].offsetLeft;
   const idx = () => { const x = track.scrollLeft; let best = 0, bd = 1e9; items.forEach((it, i) => { const dd = Math.abs(off(i) - x); if (dd < bd) { bd = dd; best = i; } }); return best; };
   const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-  const go = i => { i = (i + items.length) % items.length; track.scrollTo({ left: off(i), behavior: reduced() ? 'auto' : 'smooth' }); };
+  // posição atual única: setas, abas, autoplay e contador leem daqui. 'target' segura o índice
+  // escolhido enquanto a rolagem suave anda (e quando o fim já está visível e a rolagem não muda).
+  let cur = 0, target = null;
+  const setCur = i => { if (i === cur && car.dataset.index) return; cur = i; car.dataset.index = i; car.dispatchEvent(new CustomEvent('car:index', { detail: i })); };
+  const go = i => { i = (i + items.length) % items.length; target = i; setCur(i); ui(); track.scrollTo({ left: off(i), behavior: reduced() ? 'auto' : 'smooth' }); };
+  const free = () => { target = null; };
+  car.carGo = go;
   const ui = () => {
     const max = track.scrollWidth - track.clientWidth;
     const k = max > 0 ? track.scrollLeft / max : 1;
     bar?.style.setProperty('--cp', (.12 + .88 * k).toFixed(3));
-    if (count) { const i = atEnd() ? items.length - 1 : idx(); count.textContent = String(i + 1).padStart(2, '0') + '/' + String(items.length).padStart(2, '0'); }
+    if (target === null) setCur(atEnd() && idx() < items.length - 1 && track.scrollLeft > 0 ? items.length - 1 : idx());
+    if (count) count.textContent = String(cur + 1).padStart(2, '0') + '/' + String(items.length).padStart(2, '0');
   };
-  track.addEventListener('scroll', () => requestAnimationFrame(ui), { passive: true }); ui();
-  const step = dir => { if (dir > 0 && atEnd()) go(0); else go(idx() + dir); };
+  track.addEventListener('scroll', () => requestAnimationFrame(ui), { passive: true });
+  // gesto do usuário (arraste, toque, roda do mouse) volta a ler a posição pela rolagem
+  ['pointerdown', 'touchstart', 'wheel'].forEach(ev => track.addEventListener(ev, free, { passive: true }));
+  setCur(0); ui();
+  const step = dir => { if (dir > 0 && cur === items.length - 1) go(0); else go(cur + dir); };
   prev?.addEventListener('click', () => { holdUntil = performance.now() + 9000; step(-1); });
   next?.addEventListener('click', () => { holdUntil = performance.now() + 9000; step(1); });
   track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); holdUntil = performance.now() + 9000; } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); holdUntil = performance.now() + 9000; } });
@@ -667,15 +677,28 @@ if (fab && panel && FAQ.length) {
     log.scrollTop = log.scrollHeight;
     renderChips(item.next);
   }
+  // nomes de idioma (exceto inglês) levam direto à resposta sobre idiomas
+  const LANGS = /\b(alema[oe]s?|espanhol|frances|italiano|mandarim|chines|japones|coreano|russo|arabe|holandes|portugues para estrangeiros|libras|german|spanish|french|italian|mandarin|chinese|japanese)\b/;
+  // pontua cada pergunta: palavra-chave exata 3, começo de palavra-chave 2, palavra solta no texto 1.
+  // Devolve { it } com uma resposta confiável, { tie: [a, b] } quando duas empatam, ou null.
   function match(q) {
-    const words = norm(q).split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
-    let best = null, score = 0;
-    for (const it of FAQ) {
-      let s = 0; const hay = norm(it.q + ' ' + (it.k || []).join(' '));
-      for (const w of words) { if ((it.k || []).some(k => norm(k).split(' ').includes(w) || w.startsWith(norm(k)))) s += 3; else if (hay.includes(w)) s += 1; }
-      if (s > score) { score = s; best = it; }
-    }
-    return score >= 2 ? best : null;
+    const nq = norm(q);
+    if (LANGS.test(nq)) { const it = FAQ.find(f => f.id === 'idiomas'); if (it) return { it }; }
+    const words = nq.split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
+    const scored = FAQ.map(it => {
+      const keys = (it.k || []).map(norm), hay = norm(it.q + ' ' + keys.join(' '));
+      let s = 0;
+      for (const w of words) {
+        if (keys.some(k => k.split(' ').includes(w))) s += 3;
+        else if (w.length >= 5 && keys.some(k => k.length >= 4 && w.startsWith(k))) s += 2;
+        else if (hay.includes(w)) s += 1;
+      }
+      return { it, s };
+    }).sort((a, b) => b.s - a.s);
+    const [a, b] = scored;
+    if (!a || a.s < 3) return null;
+    if (b && b.s === a.s) return { tie: [a.it, b.it] };
+    return { it: a.it };
   }
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function renderChips(ids) {
@@ -702,8 +725,10 @@ if (fab && panel && FAQ.length) {
   d.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('is-open')) open(false); });
   form.addEventListener('submit', e => {
     e.preventDefault(); const q = input.value.trim(); if (!q) return; input.value = '';
-    add(esc(q), 'u'); const it = match(q);
-    answer(it || { a: (T.spFallback || '').split('{{root}}').join(BASE), next: [] });
+    add(esc(q), 'u'); const m = match(q);
+    if (m && m.it) answer(m.it);
+    else if (m && m.tie) answer({ a: T.spClarify || '<p>Quero te responder certo. Você está perguntando sobre qual destes assuntos?</p>', next: m.tie.map(f => f.id) });
+    else answer({ a: (T.spFallback || '').split('{{root}}').join(BASE), next: [] });
   });
   $$('[data-open-sophia]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); open(true); }));
 }
@@ -868,10 +893,14 @@ $$('[data-cphint]').forEach(button => {
 /* Botões acessíveis navegam pelo mesmo carrossel nativo e indicam a tela atual. */
 $$('[data-cptabs]').forEach(tabs => {
   const car = $('.cp-phones', tabs.closest('.cp')), track = $('.car__track', car), slides = [...track.children];
+  const mark = i => $$('[data-cptab]', tabs).forEach(b => b.setAttribute('aria-pressed', +b.dataset.cptab === i ? 'true' : 'false'));
+  // a aba acompanha o carrossel em qualquer navegação (setas, arraste, rolagem, autoplay)
+  car.addEventListener('car:index', e => mark(e.detail));
+  mark(+(car.dataset.index || 0));
   $$('[data-cptab]', tabs).forEach(button => button.addEventListener('click', () => {
     const index = +button.dataset.cptab;
-    $$('[data-cptab]', tabs).forEach(b => b.setAttribute('aria-pressed', b === button ? 'true' : 'false'));
-    track.scrollTo({ left: slides[index].offsetLeft - slides[0].offsetLeft, behavior: reduced() ? 'auto' : 'smooth' });
+    if (car.carGo) car.carGo(index);
+    else { mark(index); track.scrollTo({ left: slides[index].offsetLeft - slides[0].offsetLeft, behavior: reduced() ? 'auto' : 'smooth' }); }
   }));
 });
 
