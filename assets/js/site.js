@@ -346,7 +346,8 @@ $$('[data-carousel]').forEach(car => {
   const setCur = i => { if (i === cur && car.dataset.index) return; cur = i; car.dataset.index = i; car.dispatchEvent(new CustomEvent('car:index', { detail: i })); };
   const go = i => { i = (i + items.length) % items.length; target = i; setCur(i); ui(); track.scrollTo({ left: off(i), behavior: reduced() ? 'auto' : 'smooth' }); };
   const free = () => { target = null; };
-  car.carGo = go;
+  // abas externas: mesma pausa do autoplay que as setas usam
+  car.carGo = i => { holdUntil = performance.now() + 9000; go(i); };
   const ui = () => {
     const max = track.scrollWidth - track.clientWidth;
     const k = max > 0 ? track.scrollLeft / max : 1;
@@ -356,7 +357,10 @@ $$('[data-carousel]').forEach(car => {
   };
   track.addEventListener('scroll', () => requestAnimationFrame(ui), { passive: true });
   // gesto do usuário (arraste, toque, roda do mouse) volta a ler a posição pela rolagem
-  ['pointerdown', 'touchstart', 'wheel'].forEach(ev => track.addEventListener(ev, free, { passive: true }));
+  // (o keydown solta antes; as setas do teclado logo escolhem um novo alvo em step)
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(ev => track.addEventListener(ev, free, { passive: true }));
+  // ao redimensionar, a rolagem pode ser recortada: volta a ler a posição real
+  addEventListener('resize', () => { free(); requestAnimationFrame(ui); }, { passive: true });
   setCur(0); ui();
   const step = dir => { if (dir > 0 && cur === items.length - 1) go(0); else go(cur + dir); };
   prev?.addEventListener('click', () => { holdUntil = performance.now() + 9000; step(-1); });
@@ -662,7 +666,10 @@ if (fab && panel && FAQ.length) {
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ');
   const STOP = new Set('a o e de da do das dos que como um uma para pra com no na nos nas em eu voce vcs voces se ser e é the is do to of and meu minha tem ter qual quais quanto'.split(' '));
   const add = (html, who) => { const m = d.createElement('div'); m.className = 'msg msg--' + who; m.innerHTML = html; log.appendChild(m); log.scrollTop = log.scrollHeight; return m; };
+  // só a resposta mais recente troca as sugestões (uma resposta longa antiga não sobrescreve a nova)
+  let seq = 0;
   async function answer(item) {
+    const my = ++seq;
     const t = d.createElement('div'); t.className = 'msg msg--s typing'; t.innerHTML = '<i></i><i></i><i></i>'; t.setAttribute('aria-hidden', 'true'); log.appendChild(t); log.scrollTop = log.scrollHeight;
     face?.classList.add('is-talking');
     await wait(reduced() ? 0 : 520); t.remove();
@@ -673,8 +680,9 @@ if (fab && panel && FAQ.length) {
       const text = tmp.textContent; let n = 0;
       await new Promise(res => { const step = () => { n += 3; m.textContent = text.slice(0, n); log.scrollTop = log.scrollHeight; if (n < text.length) setTimeout(step, 14); else { m.innerHTML = full; res(); } }; step(); });
     }
-    face?.classList.remove('is-talking');
     log.scrollTop = log.scrollHeight;
+    if (my !== seq) return;
+    face?.classList.remove('is-talking');
     renderChips(item.next);
   }
   // nomes de idioma (exceto inglês) levam direto à resposta sobre idiomas
