@@ -91,7 +91,16 @@ $$('[data-kinetic]').forEach(h => {
   if (!h.getAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
   splitWords(h); $$('.kw', h).forEach(k => k.setAttribute('aria-hidden', 'true'));
   if (reduced()) { h.classList.add('is-in'); return; }
-  onView(h, v => v && h.classList.add('is-in'), { once: true, margin: '0px 0px -10% 0px' });
+  const watch = () => onView(h, v => v && h.classList.add('is-in'), { once: true, margin: '0px 0px -10% 0px' });
+  /* No topo, o título espera a abertura terminar para subir junto com o resto. */
+  if (h.closest('.hero') && root.classList.contains('intro-pending') && !window.SPLA_INTRO_DONE) addEventListener('spla:intro', () => setTimeout(watch, 450), { once: true });
+  else watch();
+});
+
+/* ---------- aviso de rolar no topo ---------- */
+$$('[data-hero-cue]').forEach(cue => {
+  const hide = () => { if (scrollY > 40) { cue.classList.add('is-gone'); removeEventListener('scroll', hide); } };
+  addEventListener('scroll', hide, { passive: true }); hide();
 });
 
 /* ---------- revelar ao rolar ---------- */
@@ -824,6 +833,9 @@ function initMotion() {
     const callEl = $('.call', hero), copy = $('.hero__copy', hero);
     if (callEl) gsap.to(callEl, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     if (copy) gsap.to(copy, { y: -60, opacity: .25, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    /* A foto da Paulista desce mais devagar que o texto: profundidade ao rolar. */
+    const media = $('.hero__media', hero);
+    if (media) gsap.to(media, { yPercent: 14, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
   }
   $$('.foot__big').forEach(el => gsap.fromTo(el, { xPercent: 4 }, { xPercent: -18, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }));
   $$('[data-speed]').forEach(el => gsap.to(el, { y: () => -(+el.dataset.speed) * 100, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } }));

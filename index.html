@@ -17,7 +17,7 @@
 <link rel="preload" href="assets/fonts/source-sans-3-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=2026.11.22-dusk-1">
-<link rel="stylesheet" href="assets/css/theme-v4.css?v=2026.11.28-hero-2">
+<link rel="stylesheet" href="assets/css/theme-v4.css?v=2026.12.06-entrada-5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SPLA · São Paulo Languages Academy">
 <meta property="og:locale" content="pt_BR">
@@ -34,124 +34,144 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["EducationalOrganization", "LocalBusiness"], "name": "SPLA · São Paulo Languages Academy", "url": "https://splacademy.com.br/", "logo": "https://splacademy.com.br/assets/img/icon-512.png", "image": "https://splacademy.com.br/assets/img/og.png", "email": "contact@splacademy.com.br", "telephone": "+55 11 98178-3554", "address": {"@type": "PostalAddress", "streetAddress": "Av. Paulista, 1106, Sala 01, Andar 16", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "01310-914", "addressCountry": "BR"}, "parentOrganization": {"@type": "Organization", "name": "SIIN ANALYTICS SISTEMAS INFORMATICOS LTDA", "url": "https://siincompany.com", "taxID": "54.575.722/0001-01"}, "areaServed": "BR", "inLanguage": ["pt-BR", "en"]}</script>
 <link rel="preload" as="image" type="image/avif" media="(orientation: portrait)" imagesrcset="assets/media/hero/paulista-mobile-768.avif 768w, assets/media/hero/paulista-mobile-1280.avif 1280w, assets/media/hero/paulista-mobile-1920.avif 1920w, assets/media/hero/paulista-mobile-2560.avif 2560w, assets/media/hero/paulista-mobile-3840.avif 3840w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" type="image/avif" media="(orientation: landscape)" imagesrcset="assets/media/hero/paulista-desktop-768.avif 768w, assets/media/hero/paulista-desktop-1280.avif 1280w, assets/media/hero/paulista-desktop-1920.avif 1920w, assets/media/hero/paulista-desktop-2560.avif 2560w, assets/media/hero/paulista-desktop-3840.avif 3840w" imagesizes="100vw" fetchpriority="high">
-<link rel="preload" as="image" href="assets/media/entrada-16x9-poster.jpg" media="(min-width: 800px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/media/entrada-9x16-poster.jpg" media="(max-width: 799px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/media/entrada-v2-poster-1080.jpg" media="(min-width: 800px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/media/entrada-v2-poster-720.jpg" media="(max-width: 799px)" fetchpriority="high">
 </head>
 <body>
 <div class="entrada" id="entrada">
-  <picture class="entrada__poster">
-    <source media="(min-width: 800px)" srcset="assets/media/entrada-16x9-poster.jpg">
-    <img src="assets/media/entrada-9x16-poster.jpg" alt="" width="480" height="854" fetchpriority="high" decoding="sync">
+  <picture class="entrada__poster" aria-hidden="true">
+    <source media="(min-width: 800px)" srcset="assets/media/entrada-v2-poster-1080.jpg">
+    <img src="assets/media/entrada-v2-poster-720.jpg" alt="" width="720" height="1280" fetchpriority="high" decoding="sync">
   </picture>
-  <video class="entrada__vid entrada__vid--wide" muted playsinline preload="none" poster="assets/media/entrada-16x9-poster.jpg">
-    <source src="assets/media/entrada-16x9.mp4" type="video/mp4">
-    <source src="assets/media/entrada-16x9.webm" type="video/webm">
-  </video>
-  <video class="entrada__vid entrada__vid--tall" muted playsinline preload="none" poster="assets/media/entrada-9x16-poster.jpg">
-    <source src="assets/media/entrada-9x16.mp4" type="video/mp4">
-    <source src="assets/media/entrada-9x16.webm" type="video/webm">
-  </video>
-  <img class="entrada__logo" src="assets/img/brand/logo-horizontal.svg" alt="" width="420" height="130">
-  <button class="entrada__skip" type="button">Pular</button>
+  <video class="entrada__vid" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+  <div class="entrada__veil" aria-hidden="true"></div>
+  <div class="entrada__brand" aria-hidden="true"><img class="entrada__logo" src="assets/img/brand/logo-horizontal.svg" alt="" width="420" height="130"></div>
+  <button class="entrada__skip" type="button" tabindex="-1" aria-label="Pular a abertura">Pular</button>
 </div>
 <script>
+/* Abertura: voo de drone na Paulista, fundo desfoca, logo sobe e o site entra em cascata. */
 (function () {
-  var KEY = 'spla-entrada-v4';
+  var KEY = 'spla-entrada-v5';
+  var root = document.documentElement;
   var box = document.getElementById('entrada');
-  var hero = null;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FOCUS_AT = 4.8;  /* segundo do vídeo em que o fundo desfoca e o logo sobe */
+  var HOLD = 700;      /* pausa com o logo parado antes de abrir o site */
   var seen = false;
   try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
   function mark() { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }
-  if (!box) return;
-  if (seen) { box.remove(); document.addEventListener('DOMContentLoaded', loop); return; }
-  document.documentElement.classList.add('has-entrada');
-  var closed = false;
-  function close() {
-    if (closed) return;
-    closed = true;
-    mark();
-    box.classList.add('is-out');
-    document.documentElement.classList.remove('has-entrada');
-    loop();
-    setTimeout(function () { box.remove(); }, 720);
-  }
   function slowNet() {
     var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     if (!c) return false;
     if (c.saveData) return true;
     if (c.effectiveType === 'slow-2g' || c.effectiveType === '2g') return true;
-    if (typeof c.downlink === 'number' && c.downlink > 0 && c.downlink < 0.7) return true;
-    return false;
+    return typeof c.downlink === 'number' && c.downlink > 0 && c.downlink < 0.7;
   }
-  function heroLoop(v) {
-    var portrait = window.matchMedia('(orientation: portrait)').matches;
-    return portrait
-      ? { webm: v.dataset.loopMobileWebm || '', mp4: v.dataset.loopMobileMp4 || '' }
-      : { webm: v.dataset.loopDesktopWebm || '', mp4: v.dataset.loopDesktopMp4 || '' };
+  /* O topo entra em cascata (menu, título, texto, botões), com ou sem a abertura. */
+  if (!reduce) root.classList.add('intro-pending');
+  function arrive() {
+    if (!root.classList.contains('intro-pending') || root.classList.contains('intro-go')) return;
+    root.classList.add('intro-go');
+    window.SPLA_INTRO_DONE = true;
+    try { window.dispatchEvent(new Event('spla:intro')); } catch (e) {}
+    setTimeout(function () { root.classList.remove('intro-pending', 'intro-go'); }, 2600);
   }
-  function armHero(v) {
-    if (!v || v.dataset.armed || reduce || slowNet()) return;
-    var set = heroLoop(v);
-    if (!set.webm && !set.mp4) return;
-    v.dataset.armed = '1';
-    v.preload = 'metadata';
-    [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (pair) {
-      if (!set[pair[0]]) return;
-      var s = document.createElement('source');
-      s.src = set[pair[0]];
-      s.type = pair[1];
-      v.appendChild(s);
-    });
-    v.addEventListener('playing', function () { v.classList.add('is-on'); });
-    v.load();
-    var p = v.play();
-    if (p && p.catch) p.catch(function () { v.classList.remove('is-on'); });
+  function arriveWhenReady() {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { requestAnimationFrame(arrive); });
+    else requestAnimationFrame(arrive);
   }
-  function loop() {
-    var start = function () {
-      hero = document.querySelector('.hero__video');
-      if (!hero) return;
-      var still = document.querySelector('.hero__still img');
-      var go = function () { armHero(hero); };
-      if (still && !still.complete) {
-        still.addEventListener('load', go, { once: true });
-        still.addEventListener('error', go, { once: true });
-      } else go();
-    };
-    if (document.querySelector('.hero__video')) start();
-    else document.addEventListener('DOMContentLoaded', start);
-  }
+  if (!box) { arriveWhenReady(); loop(); return; }
+  if (seen || reduce || slowNet()) { box.remove(); arriveWhenReady(); loop(); return; }
+
+  root.classList.add('has-entrada');
+  var vid = box.querySelector('.entrada__vid');
   var skip = box.querySelector('.entrada__skip');
-  skip.addEventListener('click', close);
-  var arm = false;
-  setTimeout(function () { arm = true; }, 500);
+  var brand = box.querySelector('.entrada__brand');
+  var closed = false, focused = false;
+  /* Tela larga usa o arquivo 1080; celular usa o 720, mais leve. */
+  var big = window.matchMedia('(min-width: 800px)').matches;
+  var base = 'assets/media/entrada-v2-' + (big ? '1080' : '720');
+  [['.webm', 'video/webm'], ['.mp4', 'video/mp4']].forEach(function (p) {
+    var s = document.createElement('source'); s.src = base + p[0]; s.type = p[1]; vid.appendChild(s);
+  });
+
+  function focus() {
+    if (focused) return;
+    focused = true;
+    box.classList.add('is-focus');
+  }
+  function flyLogo() {
+    var mark = document.querySelector('.top .logo__mark');
+    var top = document.querySelector('.top');
+    var img = brand.querySelector('img');
+    if (!mark || !img) return;
+    var a = img.getBoundingClientRect(), b = mark.getBoundingClientRect();
+    if (!a.width || !b.width) return;
+    var lift = top ? top.offsetHeight : 0; /* o menu ainda está escondido acima da tela */
+    var s = b.width / a.width;
+    var dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+    var dy = (b.top + lift + b.height / 2) - (a.top + a.height / 2);
+    img.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+  }
+  function close(fast) {
+    if (closed) return;
+    closed = true;
+    mark();
+    focus();
+    flyLogo();
+    box.classList.add('is-out');
+    if (fast) box.classList.add('is-fast');
+    root.classList.remove('has-entrada');
+    arrive();
+    loop();
+    setTimeout(function () { box.remove(); }, fast ? 700 : 1300);
+  }
+
+  vid.addEventListener('playing', function () { box.classList.add('is-playing'); });
+  vid.addEventListener('timeupdate', function () { if (vid.currentTime >= FOCUS_AT) focus(); });
+  vid.addEventListener('ended', function () { focus(); setTimeout(close, HOLD); });
+  vid.addEventListener('error', function () { close(true); }, true);
+  var p = vid.play();
+  if (p && p.catch) p.catch(function () { close(true); });
+  /* Rede lenta: se o vídeo não começar logo, abre o site sem fazer esperar. */
+  setTimeout(function () { if (!box.classList.contains('is-playing')) close(true); }, 3500);
+
+  skip.addEventListener('click', function () { close(true); });
+  var armed = false;
+  setTimeout(function () { armed = true; box.classList.add('is-armed'); skip.tabIndex = 0; }, 600);
   function intent(e) {
-    if (!arm || closed) return;
-    if (e.type === 'keydown' && e.key !== 'Escape' && e.key !== ' ' && e.key !== 'Enter') return;
-    close();
+    if (!armed || closed) return;
+    if (e.type === 'keydown' && e.key !== 'Escape' && e.key !== ' ' && e.key !== 'Enter' && e.key !== 'ArrowDown' && e.key !== 'PageDown') return;
+    close(true);
   }
   window.addEventListener('wheel', intent, { passive: true });
   window.addEventListener('touchmove', intent, { passive: true });
   window.addEventListener('keydown', intent);
-  if (reduce) {
-    box.classList.add('is-still');
-    skip.textContent = 'Entrar';
-    return;
+
+  /* Loop do hero (data-loop-*): só toca quando os arquivos existirem. */
+  function loop() {
+    var start = function () {
+      var v = document.querySelector('.hero__video');
+      if (!v || v.dataset.armed || reduce || slowNet()) return;
+      var portrait = window.matchMedia('(orientation: portrait)').matches;
+      var set = portrait
+        ? { webm: v.dataset.loopMobileWebm || '', mp4: v.dataset.loopMobileMp4 || '' }
+        : { webm: v.dataset.loopDesktopWebm || '', mp4: v.dataset.loopDesktopMp4 || '' };
+      if (!set.webm && !set.mp4) return;
+      v.dataset.armed = '1';
+      v.preload = 'metadata';
+      [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (pair) {
+        if (!set[pair[0]]) return;
+        var s = document.createElement('source'); s.src = set[pair[0]]; s.type = pair[1]; v.appendChild(s);
+      });
+      v.addEventListener('playing', function () { v.classList.add('is-on'); });
+      v.load();
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () { v.classList.remove('is-on'); });
+    };
+    if (document.querySelector('.hero__video')) start();
+    else document.addEventListener('DOMContentLoaded', start);
   }
-  var wide = window.matchMedia('(min-width: 800px)').matches;
-  var vid = box.querySelector(wide ? '.entrada__vid--wide' : '.entrada__vid--tall');
-  var other = box.querySelector(wide ? '.entrada__vid--tall' : '.entrada__vid--wide');
-  if (other) { other.removeAttribute('src'); other.querySelectorAll('source').forEach(function (s) { s.remove(); }); other.load && other.load(); }
-  vid.addEventListener('ended', close);
-  vid.addEventListener('playing', function () { box.classList.add('is-playing'); });
-  function startVid() {
-    var play = vid.play();
-    if (play && play.catch) play.catch(function () { box.classList.add('is-still'); skip.textContent = 'Entrar'; });
-  }
-  var poster = box.querySelector('.entrada__poster img');
-  if (!poster || poster.complete) startVid();
-  else poster.addEventListener('load', startVid);
 })();
 </script>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -235,6 +255,7 @@
       </div>
     </div>
   </div>
+  <a class="hero__cue" href="#base-cientifica" data-hero-cue><span>Role para ver mais</span><i aria-hidden="true"></i></a>
 </section>
 
 <section class="sec sec--ciencia" id="base-cientifica" aria-labelledby="ciencia-title">
@@ -635,6 +656,6 @@
   <form class="sp__form" autocomplete="off"><label class="sr-only" for="sp-in">Escreva sua dúvida</label><input id="sp-in" type="text" placeholder="Escreva sua dúvida" maxlength="200"><button type="submit" aria-label="Enviar pergunta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
   <p class="sp__note">Aqui a Marie responde com textos escritos pela equipe SPLA. Nada do que você digita sai do seu navegador.</p>
 </section>
-<script>window.SPLA_I18N={"hint": "Dica da Marie", "pause": "Pausar animação", "play": "Continuar animação", "spHello": "<p>Oi! Eu sou a Marie, a tutora de IA da SPLA.</p><p>Toque numa pergunta abaixo ou escreva a sua. Se eu não souber, chamo alguém da equipe.</p>", "spFallback": "<p>Essa eu prefiro deixar para alguém da equipe responder direitinho.</p><p>Chama a gente no <a href=\"https://wa.me/5511981783554?text=Oi%2C%20SPLA!%20Tenho%20uma%20d%C3%BAvida.\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> ou escreve para <a href=\"mailto:contact@splacademy.com.br\">contact@splacademy.com.br</a>. Tamo junto!</p>", "diagHello": "Oi, SPLA! Quero saber mais.", "diagWho": "Sou", "diagArea": "Minha área:", "diagGoal": "Meu objetivo:", "diagLvl": "Meu inglês hoje:", "diagSubject": "Quero saber mais sobre a SPLA", "pauseDemo": "Pausar demonstração", "playDemo": "Continuar demonstração", "pauseCar": "Pausar carrossel", "playCar": "Continuar carrossel", "prev": "Anterior", "next": "Próximo", "you": "Você", "tipLabel": "Dica da Marie", "scene": "Cena"};</script><script src="assets/js/faq.pt-BR.js?v=2026.11.30-tutores-1" defer></script><script>window.SPLA_DIALOGS=[{"tag": "Daily · SAP", "sophia": "What does your manager think of the new dashboard?", "you": "She like the real-time view a lot.", "wrong": "like", "right": "likes", "reply": "Nice! She likes it. Ready for your status update?", "tip": "<b>she likes</b>: com he, she e it, o verbo ganha <b>-s</b>."}, {"tag": "Go-live · ERP", "sophia": "Quick status for the global team?", "you": "We is on track for go-live next Friday.", "wrong": "is", "right": "are", "reply": "Perfect. “We're on track” sounds very natural.", "tip": "<b>on track</b> = no prazo, dentro do planejado."}, {"tag": "Finanças", "sophia": "Why did the margin go up this quarter?", "you": "Our margin went up because cost came down.", "wrong": "cost", "right": "costs", "reply": "Great answer. Clear and short.", "tip": "<b>went up / came down</b>: o par mais útil para falar de números."}, {"tag": "Entrevista", "sophia": "Tell me about a project you're proud of.", "you": "I leaded a team of five through a tough rollout.", "wrong": "leaded", "right": "led", "reply": "Strong start! Now tell me the result.", "tip": "<b>led</b> é o passado de <b>lead</b>. Verbo forte para entrevista."}, {"tag": "Varejo", "sophia": "Excuse me, do you have this in a medium?", "you": "Let me check if we have it in medium.", "wrong": "in", "right": "in a", "reply": "Lovely. Polite and natural.", "tip": "<b>Let me check</b> compra tempo com gentileza."}, {"tag": "Saúde", "sophia": "I'm not feeling well. My arm hurts.", "you": "Can you show me where it hurt?", "wrong": "hurt", "right": "hurts", "reply": "Well done. And remember the “h” sound.", "tip": "<b>hurts</b>, com o “h” soprado: um som que costuma confundir brasileiros."}];</script><script src="assets/js/site.js?v=2026.11.30-tutores-1" defer></script>
+<script>window.SPLA_I18N={"hint": "Dica da Marie", "pause": "Pausar animação", "play": "Continuar animação", "spHello": "<p>Oi! Eu sou a Marie, a tutora de IA da SPLA.</p><p>Toque numa pergunta abaixo ou escreva a sua. Se eu não souber, chamo alguém da equipe.</p>", "spFallback": "<p>Essa eu prefiro deixar para alguém da equipe responder direitinho.</p><p>Chama a gente no <a href=\"https://wa.me/5511981783554?text=Oi%2C%20SPLA!%20Tenho%20uma%20d%C3%BAvida.\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> ou escreve para <a href=\"mailto:contact@splacademy.com.br\">contact@splacademy.com.br</a>. Tamo junto!</p>", "diagHello": "Oi, SPLA! Quero saber mais.", "diagWho": "Sou", "diagArea": "Minha área:", "diagGoal": "Meu objetivo:", "diagLvl": "Meu inglês hoje:", "diagSubject": "Quero saber mais sobre a SPLA", "pauseDemo": "Pausar demonstração", "playDemo": "Continuar demonstração", "pauseCar": "Pausar carrossel", "playCar": "Continuar carrossel", "prev": "Anterior", "next": "Próximo", "you": "Você", "tipLabel": "Dica da Marie", "scene": "Cena"};</script><script src="assets/js/faq.pt-BR.js?v=2026.11.30-tutores-1" defer></script><script>window.SPLA_DIALOGS=[{"tag": "Daily · SAP", "sophia": "What does your manager think of the new dashboard?", "you": "She like the real-time view a lot.", "wrong": "like", "right": "likes", "reply": "Nice! She likes it. Ready for your status update?", "tip": "<b>she likes</b>: com he, she e it, o verbo ganha <b>-s</b>."}, {"tag": "Go-live · ERP", "sophia": "Quick status for the global team?", "you": "We is on track for go-live next Friday.", "wrong": "is", "right": "are", "reply": "Perfect. “We're on track” sounds very natural.", "tip": "<b>on track</b> = no prazo, dentro do planejado."}, {"tag": "Finanças", "sophia": "Why did the margin go up this quarter?", "you": "Our margin went up because cost came down.", "wrong": "cost", "right": "costs", "reply": "Great answer. Clear and short.", "tip": "<b>went up / came down</b>: o par mais útil para falar de números."}, {"tag": "Entrevista", "sophia": "Tell me about a project you're proud of.", "you": "I leaded a team of five through a tough rollout.", "wrong": "leaded", "right": "led", "reply": "Strong start! Now tell me the result.", "tip": "<b>led</b> é o passado de <b>lead</b>. Verbo forte para entrevista."}, {"tag": "Varejo", "sophia": "Excuse me, do you have this in a medium?", "you": "Let me check if we have it in medium.", "wrong": "in", "right": "in a", "reply": "Lovely. Polite and natural.", "tip": "<b>Let me check</b> compra tempo com gentileza."}, {"tag": "Saúde", "sophia": "I'm not feeling well. My arm hurts.", "you": "Can you show me where it hurt?", "wrong": "hurt", "right": "hurts", "reply": "Well done. And remember the “h” sound.", "tip": "<b>hurts</b>, com o “h” soprado: um som que costuma confundir brasileiros."}];</script><script src="assets/js/site.js?v=2026.12.06-entrada-5" defer></script>
 </body>
 </html>
