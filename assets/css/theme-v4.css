@@ -216,6 +216,12 @@ a:hover { text-decoration-color: #F5C518; }
   backdrop-filter: blur(8px);
 }
 .hero--city .link-arrow { color: #F7F2E8; }
+/* Pílulas (chips) fora do topo: fundo escuro translúcido e texto creme, para ler bem no tema noturno */
+.chips li {
+  background: rgba(255, 255, 255, .07);
+  border-color: rgba(245, 197, 24, .34);
+  color: #F3EBDD;
+}
 
 .sci-strip {
   display: flex;
@@ -619,3 +625,10 @@ html.intro-go .hero__cue { --in: 1.6s; }
 @media (min-width: 1000px) {
   .ciencia__nums { grid-template-columns: repeat(5, 1fr); }
 }
+
+/* Contraste no tema noturno: componentes que ainda herdavam fundo claro do CSS base */
+.sector-card--y .scene-list li,
+.card--y .scene-list li { background: rgba(7, 11, 20, .45); border-color: rgba(255, 255, 255, .08); }
+.scene-list li q { color: #F3EBDD; }
+tbody th { color: #F5C518; }
+.trio figcaption { background: rgba(7, 11, 20, .78); color: #F3EBDD; border: 1px solid rgba(245, 197, 24, .4); }
