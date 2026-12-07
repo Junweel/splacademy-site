@@ -509,6 +509,9 @@ $$('[data-field]').forEach(cv => {
 const asrc = n => BASE + 'assets/audio/' + n + '.mp3';
 const VOX = { a: null, btn: null, onStop: null };
 const lipsrc = n => MEDIA + 'lip-' + n + VEXT;
+// Os clipes de lip-sync ainda mostram os personagens antigos. Até gerar clipes novos com os personagens 3D,
+// a voz toca só em áudio e a foto nova fica parada na tela.
+const LIP_OK = false;
 const hideLip = v => { v.pause(); v.classList.remove('is-on'); };
 function voxStop() {
   const a = VOX.a;
@@ -521,7 +524,7 @@ function voxPlay(name, btn, onStop, vid) {
   voxStop();
   return new Promise(res => {
     let a;
-    if (vid && canVideo()) {
+    if (vid && LIP_OK && canVideo()) {
       a = vid; const src = lipsrc(name);
       if (a.dataset.clip !== name) { a.dataset.clip = name; a.src = src; }
       a.muted = false; try { a.currentTime = 0; } catch (e) {}
