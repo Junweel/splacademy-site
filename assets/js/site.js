@@ -662,7 +662,7 @@ if (diag) {
 
 /* ---------- Pergunte à Marie (roteirizado, sem IA externa) ---------- */
 const FAQ = (window.SPLA_FAQ || []).map(f => ({ ...f, a: f.a.split('{{root}}').join(BASE) }));
-const fab = $('.sophia-fab'), panel = $('#sophia');
+const fab = $('.sophia-fab'), panel = $('#marie');
 if (fab && panel && FAQ.length) {
   const log = $('.sp__log', panel), chips = $('.sp__chips', panel), form = $('.sp__form', panel), input = $('input', form), face = $('.sp__face', panel);
   let greeted = false;
