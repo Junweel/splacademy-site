@@ -1,0 +1,52 @@
+baseline desktop {
+  lcp: 588,
+  cls: 0.005993301102752057,
+  interactionMax: 0,
+  interactionCount: 0,
+  requests: 21,
+  bytes: 4243500
+} []
+lab entrance desktop {
+  lcp: 312,
+  cls: 0.002622950725790895,
+  interactionMax: 0,
+  interactionCount: 0,
+  requests: 17,
+  bytes: 4219166
+}
+axe desktop []
+lab orbit desktop {
+  lcp: 312,
+  cls: 0.010148731975790894,
+  interactionMax: 336,
+  interactionCount: 14,
+  requests: 21,
+  bytes: 4759509
+}
+baseline mobile {
+  lcp: 264,
+  cls: 0,
+  interactionMax: 0,
+  interactionCount: 0,
+  requests: 20,
+  bytes: 3080967
+} []
+lab entrance mobile {
+  lcp: 168,
+  cls: 0,
+  interactionMax: 96,
+  interactionCount: 3,
+  requests: 17,
+  bytes: 3052342
+}
+axe mobile []
+lab orbit mobile {
+  lcp: 168,
+  cls: 0.011022000648434414,
+  interactionMax: 128,
+  interactionCount: 16,
+  requests: 22,
+  bytes: 3768960
+}
+2G / Save-Data { requests: 13, bytes: 584982 }
+PASS: mouse drag, touch, keyboard, orientation, axe, no WebGL, autoplay denied, reduced motion EN, no JS and 2G

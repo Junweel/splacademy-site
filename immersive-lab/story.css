@@ -1,0 +1,199 @@
+:root {
+  --lab-night: #070b14;
+  --lab-ink: #f7f2e8;
+  --lab-gold: #f5c518;
+  --gutter: clamp(1.25rem, 6vw, 7rem);
+  color-scheme: dark;
+}
+html { scroll-behavior: auto; scroll-padding-top: 0; }
+body {
+  margin: 0;
+  background: var(--lab-night);
+  color: var(--lab-ink);
+  font-family: "SPLA Sans", system-ui, sans-serif;
+}
+.lab-top {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem var(--gutter);
+  background: linear-gradient(#070b14d9, transparent);
+}
+.lab-top img.logo__mark { display: block; width: clamp(7rem, 15vw, 10rem); height: auto; }
+.lab-top nav, .links, .globe-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.1rem; }
+.lab-top a, .links a { color: inherit; }
+.lab-top nav a, .links > a { display: inline-flex; min-height: 44px; align-items: center; }
+.lab-skip {
+  position: fixed;
+  z-index: 8;
+  top: 1rem;
+  left: 1rem;
+  padding: .65rem 1rem;
+  background: var(--lab-gold);
+  color: var(--lab-night);
+  transform: translateY(-200%);
+}
+.lab-skip:focus { transform: none; }
+:where(a, button):focus-visible { outline: 2px solid var(--lab-gold); outline-offset: 4px; }
+.lab-skip:focus-visible { outline-color: white; }
+.story { isolation: isolate; }
+.stage { display: none; }
+.scene {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding: 5rem var(--gutter) 3rem;
+}
+.scene-city {
+  align-items: end;
+  padding-bottom: clamp(3.75rem, 12svh, 9rem);
+  background: linear-gradient(90deg, #070b14d9, transparent), linear-gradient(0deg, #070b14d9, transparent 75%), url("../assets/media/hero/paulista-desktop-1280.webp") center / cover;
+}
+.scene-cloud {
+  text-align: center;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 95%, #775267, #151b36 60%, var(--lab-night));
+}
+.scene-orbit { background: radial-gradient(ellipse at 75% 50%, #142b4b, var(--lab-night) 65%); }
+.copy { position: relative; max-width: 38rem; }
+.scene-orbit .copy { max-width: min(41vw, 36rem); }
+.copy > p:not(.location) { max-width: 31ch; font-size: clamp(1.05rem, 2vw, 1.35rem); margin: 1.15rem 0 1.75rem; }
+.location {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--lab-gold);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin: 0 0 1.25rem;
+}
+.location span { width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+.scene-cloud .location { justify-content: center; }
+.copy h1, .copy h2 {
+  margin: 0;
+  font-family: "SPLA Display", system-ui, sans-serif;
+  font-weight: 650;
+  letter-spacing: -.065em;
+  line-height: .98;
+  text-wrap: balance;
+}
+.copy h1 { font-size: clamp(3.2rem, 8.2vw, 8.5rem); }
+.copy h2 { font-size: clamp(2.65rem, 5.5vw, 6rem); }
+.copy em { color: var(--lab-gold); font-style: normal; }
+.lab-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  padding: .55rem 1.15rem;
+  border-radius: 4px;
+  background: var(--lab-gold);
+  color: var(--lab-night) !important;
+  font-weight: 750;
+  text-decoration: none;
+}
+.lab-button:hover { background: #ffda58; }
+.links a:not(.lab-button) { text-decoration: underline; text-underline-offset: .25em; }
+.orbit-fallback, .globe {
+  position: absolute;
+  --globe-size: min(48vw, 82svh, 49rem);
+  width: var(--globe-size);
+  aspect-ratio: 1;
+  top: calc((100% - var(--globe-size)) / 2);
+  right: var(--gutter);
+}
+.orbit-fallback { background: url("media/earth-poster.webp") center / 80% no-repeat; }
+.has-story .orbit-fallback { background: none; pointer-events: none; }
+.globe-actions { margin: 0 0 1.4rem; }
+.globe-actions p { margin: 0 0 .65rem; font-size: .95rem; }
+.globe-buttons button {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: .8rem;
+  color: inherit;
+  background: #121d32;
+  border: 1px solid #6e8099;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+.globe-buttons button:hover { border-color: var(--lab-gold); }
+.has-story .stage {
+  display: block;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: clip;
+  pointer-events: none;
+  background: #070b14;
+}
+.has-story .scene { background: none; pointer-events: none; }
+.has-story .scene :is(a, button) { pointer-events: auto; }
+.stage :is(.city, .city img, .sky, .stars, .cloud) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.city img { object-fit: cover; object-position: 50% 58%; }
+.city::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #070b14ae, transparent 85%), linear-gradient(0deg, #070b14ef, transparent 80%);
+}
+.sky { background: radial-gradient(ellipse at 52% 95%, #95617a, #493a65 36%, #121a34 70%, #070b14 97%); }
+.stars {
+  background: radial-gradient(ellipse at 72% 55%, #203f64, #070b14 68%);
+}
+.stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .45;
+  background-image: radial-gradient(circle at 18% 17%, #fff 1px, transparent 1.6px), radial-gradient(circle at 81% 68%, #b9d7ee 1px, transparent 1.5px), radial-gradient(circle at 29% 42%, #fff .5px, transparent 1.3px);
+  background-size: 171px 209px, 277px 213px, 117px 93px;
+}
+.cloud { background: url("media/cloud.webp") center / 100% 100% no-repeat; }
+.cloud-far { filter: brightness(.92); }
+.globe { opacity: 0; }
+.globe canvas, .earth-poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+.earth-poster { padding: 10%; filter: drop-shadow(0 0 24px #428fb975); }
+.globe canvas { opacity: 0; }
+.globe.is-ready canvas { opacity: 1; }
+.globe.is-ready .earth-poster { visibility: hidden; }
+.globe.is-interactive canvas { pointer-events: auto; touch-action: pan-y pinch-zoom; cursor: grab; }
+.globe.is-interactive canvas:active { cursor: grabbing; }
+@media (max-width: 720px), (max-height: 510px) and (orientation: portrait) {
+  .scene-city {
+    background: linear-gradient(0deg, #070b14ed, transparent 95%), url("../assets/media/hero/paulista-mobile-768.webp") center / cover;
+  }
+  .scene-orbit {
+    align-content: start;
+    align-items: start;
+    padding-top: min(49svh, 95vw);
+  }
+  .scene-orbit .copy { max-width: 36rem; }
+  .orbit-fallback, .globe {
+    --globe-size: min(86vw, 50svh);
+    top: 0;
+    right: calc((100% - var(--globe-size)) / 2);
+  }
+  .lab-top { padding-top: .85rem; }
+  .lab-top nav { gap: .55rem; font-size: .9rem; }
+}
+@media (min-width: 721px) and (max-height: 500px) {
+  .scene-orbit { padding-block: 1.5rem; }
+  .scene-orbit .copy h2 { font-size: clamp(2rem, 4.8vw, 3rem); }
+  .scene-orbit .copy > p:not(.location) { margin-block: .8rem 1rem; }
+  .scene-orbit .location, .scene-orbit .globe-actions { margin-bottom: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene { min-height: auto; }
+  .scene-city { min-height: 100svh; }
+  .scene-orbit { min-height: 65svh; }
+}

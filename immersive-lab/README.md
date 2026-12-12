@@ -1,31 +1,22 @@
-# SPLA Immersive Experience — technical spike
+# SPLA Immersive Experience · WOR-5
 
-Status: initial technical audit; no executable prototype or deployment yet.
-Base: 32e6fa3ded0d423178279dd6fcb1be358e96e1fd (main at audit).
-Scope: experimental institutional homepage only; retain existing homepage and app.
+O protótipo experimental está em [português](index.html) e [inglês](en.html). Sirva a raiz do repositório com um servidor HTTP estático para abri-lo em `/immersive-lab/` ou `/immersive-lab/en.html`.
 
-## Verified inventory
-- `assets/vendor/gsap.min.js`, `ScrollTrigger.min.js`, `lenis.min.js` already exist locally.
-- `assets/js/site.js` lines 846–884: optional GSAP/ScrollTrigger/Lenis initialization, fallback, lazy loading and reduced-motion handling. Reuse or isolate; do not initialize duplicate Lenis/tickers.
-- `index.html` lines 41–93: entrance v2 posters and responsive video selection.
-- `assets/media/entrada-v2-wide.webm` ~3.36 MB; `entrada-v2-720.webm` ~2.23 MB; `cidade-loop.webm` ~6.78 MB (file sizes, not measured transfer times).
-- `assets/hero-source/paulista-dusk-desktop-src.jpg`, `paulista-dusk-mobile-src.jpg`; responsive hero AVIF/WebP/JPEG variants in `assets/media/hero/`.
-- No Three.js/Globe.GL in the inspected vendor directory. Existing canvas usage does not establish a WebGL globe.
-- Existing assets require visual and rights review before reuse in a new narrative.
+```sh
+python -m http.server 3000
+```
 
-## POC scope and engineering order
-1. Establish baseline: mobile/desktop screenshots, LCP/CLS/INP where measurable, network waterfall, JS errors and video decode behavior. Record browser/device/network profile. Confirm deployment source before previewing.
-2. Create an isolated experimental entry point; do not alter root index.html, production pages, shared site.js, or application repositories in the spike.
-3. Test the existing Paulista footage/poster as a temporary placeholder for approved Scene 1. Preserve the original logo animation and exact brand assets. Do not treat the current video as the final selected footage.
-4. Use a single scroll timeline to synchronize camera/framing, opacity and transition to cloud/orbit. Match motion, lighting and composition; avoid discontinuous edits. Provide native scroll and skip.
-5. Add an on-demand WebGL globe using a reviewed, pinned library and licensed geographic assets. Support mouse/touch and keyboard controls; no invented commercial presence. Make São Paulo the initial focus. Provide static/text fallback.
-6. Validate reduced motion, no WebGL, no autoplay, resize/orientation, mobile GPU, slow network, bilingual content and CTA accessibility. Avoid repeated RAF loops, dispose renderers, stop offscreen media and limit DPR.
-7. Open a draft PR only once the POC has test evidence. Never merge/deploy without separate approval.
+A composição parte da Avenida Paulista ao crepúsculo. A rolagem sobe o enquadramento, atravessa duas camadas de nuvens e aproxima o globo, inicialmente centrado em São Paulo. Arraste na horizontal, use os botões de rotação ou acione **Voltar a São Paulo**. A abertura usa o filme, o SVG, os tempos e as transições do logotipo da home. Há um botão para pular a abertura e um link para saltar direto ao globo.
 
-## Requested specialist review
-- Codex: implement isolated spike, capture actual browser evidence, compare metrics and record dependency licensing.
-- Gemini: help establish licensed footage/source, storyboard and seamless transition from Paulista to orbit. Do not purchase assets.
-- Claude: independently review architecture, deployment isolation and regression risk.
-- ChatGPT: creative and technical acceptance, scope and decision log.
+## Integração e dependências
 
-This document records audit evidence and proposed tasks, not completed implementation or measured performance. No third-party assets are included. No production changes.
+- A `main` remota foi consultada em `5ce032e` (merge do PR #10). `bf0ff57` versiona o JS compartilhado e aceita as duas âncoras da Marie. `1f86316` corrige os links da home e do 404, mantém o alias da Marie e atualiza o sitemap e a versão. O laboratório usa seus próprios links e scripts, sem depender de `site.js`, das âncoras da Marie ou do sitemap. Seu ponto de partida é `45252d1`, com base comum `32e6fa3`.
+- O GitHub Pages foi consultado e usa `main:/`. A rota experimental tem `noindex` e fica fora da navegação institucional. O diff da PR deve se limitar a `immersive-lab/`.
+- A referência Montfort Group orientou o ritmo de subida, passagem atmosférica e revelação por rolagem. O domínio consultado e o Linear estavam inacessíveis pela rede do ambiente, então a interpretação se baseou na ordem WOR-5 e no escopo do README original. A fotografia, o filme e a marca vêm do próprio SPLA. O filme e as imagens da Paulista são recursos provisórios para avaliação criativa e de direitos.
+- GSAP e ScrollTrigger **3.15.1** são os arquivos já versionados pelo site, sob a [licença padrão do GSAP](https://gsap.com/standard-license/). Uma timeline usa o deslocamento nativo como relógio. Lenis foi avaliado e dispensado para preservar rolagem, âncoras e gestos nativos.
+- Three.js **0.183.2** usa WebGL2 e é carregado perto da órbita, após detectar suporte. O módulo local foi empacotado em ESM com esbuild **0.27.3**, usando os exports nomeados em `globe.js` como ponto de entrada. A [licença MIT](vendor/THREE-LICENSE.txt) acompanha o módulo. A textura e o pôster foram rasterizados a partir de `world-atlas@2.0.2/land-110m.json`, com contornos [Natural Earth 1:110m, domínio público](https://www.naturalearthdata.com/about/terms-of-use/). O WebP de nuvens é procedural.
+- O globo renderiza sob demanda, com DPR limitado a 1 em dispositivos de ponteiro impreciso e a 1,5 nos demais. Há pôster estático sem WebGL e durante perda de contexto. A versão estática também funciona sem JavaScript, com movimento reduzido ou economia de dados. A versão inglesa indica que o diagnóstico de destino está em português.
+
+## Evidências e revisão
+
+Consulte [a matriz de testes e as capturas](EVIDENCIAS.md). Para a revisão independente, o ChatGPT pode avaliar a continuidade do percurso e a fidelidade à marca. Claude pode revisar o isolamento da rota, a gestão de recursos WebGL e os casos de regressão.
