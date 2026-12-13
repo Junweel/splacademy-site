@@ -1,5 +1,5 @@
 // Reuses the institutional entrance media, timing and .entrada transitions.
-export function playOpening() {
+export function playOpening(onDone = () => {}) {
   const key = 'spla-immersive-opening';
   try {
     if (sessionStorage.getItem(key)) return;
@@ -31,6 +31,17 @@ export function playOpening() {
     events.abort();
     clearTimeout(guard);
     clearTimeout(hold);
+    let handoff;
+    if (!fast && video.videoWidth && video.videoHeight && video.readyState >= 2) {
+      try {
+        handoff = document.createElement('canvas');
+        handoff.width = video.videoWidth;
+        handoff.height = video.videoHeight;
+        handoff.className = 'handoff-frame';
+        handoff.getContext('2d').drawImage(video, 0, 0);
+        document.querySelector('.city').append(handoff);
+      } catch { handoff?.remove(); handoff = undefined; }
+    }
     video.pause();
     const a = logo.getBoundingClientRect();
     const b = destination.getBoundingClientRect();
@@ -47,6 +58,11 @@ export function playOpening() {
       video.replaceChildren();
       video.load();
       box.remove();
+      if (handoff) {
+        requestAnimationFrame(() => requestAnimationFrame(() => handoff.classList.add('is-dissolving')));
+        setTimeout(() => handoff.remove(), 1700);
+      }
+      onDone();
     }, fast ? 700 : 1300);
   }
 
@@ -92,4 +108,5 @@ export function playOpening() {
   }
   armGuard(3500);
   video.play().catch(() => close(true));
+  return true;
 }

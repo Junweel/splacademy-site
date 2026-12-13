@@ -20,3 +20,7 @@ A composição parte da Avenida Paulista ao crepúsculo. A rolagem sobe o enquad
 ## Evidências e revisão
 
 Consulte [a matriz de testes e as capturas](EVIDENCIAS.md). Para a revisão independente, o ChatGPT pode avaliar a continuidade do percurso e a fidelidade à marca. Claude pode revisar o isolamento da rota, a gestão de recursos WebGL e os casos de regressão.
+
+## Revisão v2 — handoff #154, #157–#159
+Cinco cenas PT/EN: origem, desafio corporativo, Marie e Alan, transformação, conversão. Bases estáticas oficiais de James (#159): 04-marie-base-ao-vivo-v2-fundo-novo.jpg e 05-alan-quadro-chave-v3-cor-alinhada.png. Sem motor Ditto/6c ou demonstração ao vivo no site. Alan original é pesado; otimizar WebP antes de aprovação. Uso experimental; direitos comerciais ainda a validar.
+Suavização numérica, pré-carga ociosa após abertura, entrada e saída de três camadas mascaradas com proporção preservada. A textura procedural anterior continua provisória: NÃO são três fotos independentes. Substituir por camadas fotográficas/render aprovadas, com licença documentada. Dissolução do último quadro decodificado para foto: mitigação C4, não continuidade de câmera comprovada. CTA indica piloto e reutiliza contato/diagnóstico existente: confirmar fluxo B2B. Assinatura institucional junto ao slogan autorizado. Logo preservado. Testes de EVIDENCIAS.md são v1; repetir regressão completa, 320/390/430 px, paisagem, Android real, Safari/iOS e desktop, contraste, CTA, reduced motion, Save-Data, no-JS, WebGL, LCP/CLS e frame timing. Sem merge/deploy.
