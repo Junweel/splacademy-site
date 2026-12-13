@@ -1,0 +1,7 @@
+Nuvens / Clouds © Thomas Bresson (ComputerHotline) — CC BY 3.0
+https://creativecommons.org/licenses/by/3.0/
+Recorte, cor, máscara alfa e compressão / Crop, color, alpha mask and compression.
+SHA-256 dos originais / Original SHA-256
+far https://commons.wikimedia.org/wiki/File:2013-05-19_15-04-20-nuages.jpg db25329285e7dbc3e1c346ce95ee0764341a8d38d12876fc2799b3e2752c7369
+mid https://commons.wikimedia.org/wiki/File:2013-05-25_13-22-24-nuages.jpg 9ff1f244b8b64daac2420fd68976b577844dd27e0ebb1a403161e95a10b54b17
+near https://commons.wikimedia.org/wiki/File:2013-05-25_19-49-39-nuages.jpg 3f79208ca1cb521762d348e638d09853a2c7bbb0868707cc0042dee7606f4342

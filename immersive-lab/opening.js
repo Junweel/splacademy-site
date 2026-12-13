@@ -50,6 +50,11 @@ export function playOpening(onDone = () => {}) {
     }
     box.classList.add('is-out');
     box.classList.toggle('is-fast', fast);
+    // Start the dissolve under the outgoing logo while the film is still visible.
+    if (handoff) {
+      setTimeout(() => handoff.classList.add('is-dissolving'), 550);
+      setTimeout(() => handoff.remove(), 2700);
+    }
     box.inert = true;
     document.documentElement.classList.remove('has-entrada');
     siblings.forEach(element => { element.inert = false; });
@@ -58,10 +63,6 @@ export function playOpening(onDone = () => {}) {
       video.replaceChildren();
       video.load();
       box.remove();
-      if (handoff) {
-        requestAnimationFrame(() => requestAnimationFrame(() => handoff.classList.add('is-dissolving')));
-        setTimeout(() => handoff.remove(), 1700);
-      }
       onDone();
     }, fast ? 700 : 1300);
   }

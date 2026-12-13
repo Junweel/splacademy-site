@@ -40,7 +40,7 @@ if (gsap && ScrollTrigger && !saveBandwidth) {
     });
 
     timeline
-      .fromTo('.city', { scale: 1 }, { yPercent: 15, scale: 1.12, duration: .63 }, 0)
+      .fromTo('.city', { scale: 1 }, { yPercent: 5, scale: 1.14, duration: .63 }, 0)
       .fromTo('.sky', { opacity: 0 }, { opacity: 1, duration: .25 }, .52)
       .fromTo('.cloud-far', { yPercent: -20, scale: 1.08, opacity: 0 }, { opacity: .85, duration: .12 }, .56)
       .to('.cloud-far', { yPercent: 55, opacity: 0, duration: .25 }, .70)
@@ -116,3 +116,4 @@ function warmGlobe() {
 if (motion.matches && !saveBandwidth && !location.hash && !scrollY && !document.hidden) {
   if (!playOpening(warmGlobe)) warmGlobe();
 } else warmGlobe();
+document.documentElement.classList.remove('opening-pending');
