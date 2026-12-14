@@ -626,6 +626,37 @@ html.intro-go .hero__cue { --in: 1.6s; }
 @media (min-width: 1000px) {
   .ciencia__nums { grid-template-columns: repeat(5, 1fr); }
 }
+.ciencia__sub {
+  margin: 34px 0 14px;
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.1;
+  color: #F7F2E8;
+}
+.ciencia__achados {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 0 0 22px;
+}
+.ciencia__achados article {
+  border: 1px solid rgba(245, 197, 24, .28);
+  border-radius: 14px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, .03);
+}
+.ciencia__achados p { margin: 0 0 8px; color: #C5D0DE; font-size: .95rem; line-height: 1.5; }
+.ciencia__achados p:last-child { margin-bottom: 0; }
+.ciencia__achados b { color: #F7F2E8; }
+.ciencia__fonte { font-size: .8rem !important; color: #9FB0C4 !important; border-top: 1px solid rgba(255,255,255,.08); padding-top: 8px; margin-top: 10px !important; }
+.ciencia__fonte a { color: #F5C518; }
+.ciencia__autor { font-weight: 800; letter-spacing: .02em; color: #F5C518 !important; font-size: 1rem !important; }
+@media (min-width: 720px) {
+  .ciencia__achados { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1100px) {
+  .ciencia__achados { grid-template-columns: repeat(3, 1fr); }
+}
 
 /* Contraste no tema noturno: componentes que ainda herdavam fundo claro do CSS base */
 .sector-card--y .scene-list li,
