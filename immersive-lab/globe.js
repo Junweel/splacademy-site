@@ -101,7 +101,8 @@ export async function mountGlobe(canvas, context, actions) {
   let frame = 0;
   let drag;
   let disposed = false;
-  let visible = false;
+  // Draw once on mount to compile shaders before the first interaction.
+  let visible = true;
   let needsResize = true;
   const resize = new ResizeObserver(() => {
     needsResize = true;
@@ -129,6 +130,7 @@ export async function mountGlobe(canvas, context, actions) {
         needsResize = false;
       }
       renderer.render(scene, camera);
+      if (!host.classList.contains('is-ready')) observer.observe(host);
       host.classList.add('is-ready');
       actions.hidden = false;
     });
@@ -185,7 +187,6 @@ export async function mountGlobe(canvas, context, actions) {
   }, options);
   document.addEventListener('visibilitychange', requestRender, options);
   resize.observe(host);
-  observer.observe(host);
 
   let approach = -1;
   function setApproach(value) {

@@ -6,7 +6,35 @@ O protótipo experimental está em [português](index.html) e [inglês](en.html)
 python -m http.server 3000
 ```
 
-## V4 · WOR-5 e handoff #279
+## V5 · Dois atos
+
+Use `?replay=1` no início da rota para rever a abertura na mesma sessão. Movimento reduzido, economia de dados, rede lenta, âncora e retorno a uma posição de leitura têm prioridade. Em caso de bloqueio de reprodução ou falta de progresso por quatro segundos, a página fica acessível. Sem JavaScript, o HTML continua disponível. O laboratório conserva o noindex da PR. Nenhuma página institucional participa da inicialização.
+
+**Ato I.** Um diálogo modal nativo em `opening.js` reproduz um único MP4 silencioso com 600 quadros, sem relógio de rolagem. O único controle é Pular, disponível por toque, Tab e Enter. Escape também sai. O primeiro quadro do mesmo corte gera o pôster. O navegador escolhe a orientação inicial e preserva a posição durante a rotação. O vídeo contém a assinatura original com o movimento do quadrado amarelo. `signature.js` mantém o último quadro enquanto a opacidade da janela diminui. O navegador bloqueia o foco e a interação com o site durante a exibição.
+
+**Ato II.** Os textos das cinco seções PT/EN permanecem em HTML. O módulo `story.js` carrega `globe.js` na aproximação à órbita ou no tempo ocioso após uma exibição integral. Se o visitante pular, o globo espera a aproximação. O pôster permanece sem WebGL. Não há GSAP, fixação do palco ou sincronização do texto com o filme nesta versão. Os tutores aparecem na seção já existente de prática conversacional. A arquitetura futura de comunicação continua pendente.
+
+### Direção e limites
+
+A fonte vertical da primeira vista é `cidade-loop.mp4` em 1080×1920. A horizontal é `entrada-16x9.mp4` em 1280×720, a partir do primeiro quadro após o fade de preto. Ela foi ampliada com Lanczos e nitidez moderada para 1920×1080. Não há fonte 4K nativa comprovada dessa tomada. A vista inicial segue o filme do acervo. A localização exata dos prédios dessa tomada não foi certificada. Nenhum quadro do Reel de referência foi usado.
+
+A passagem da avenida à metrópole combina movimento do filme existente e reprojeção fotográfica da foto ISS-67. O deslocamento e a escala dos três recortes de nuvens variam com a profundidade. São camadas de fotografia, sem simulação física de nuvens volumétricas. A câmera orbital é calculada quadro a quadro por interseção de raios com uma esfera. Ela parte de 23,55° S e 46,63° O, recupera a textura da Terra, inclui as luzes DMSP e desloca o eixo para o Atlântico. Os limites de São Paulo e Brasil e as 20 conexões ilustrativas usam a mesma projeção. A passagem da fotografia aérea ao satélite é uma composição artística, sem continuidade métrica entre as câmeras originais.
+
+### Reproduzir o filme
+
+Em uma pasta externa, reúna os arquivos em [créditos e hashes](media/credits.txt). Use o nome `9.jpg` para a Terra, `states.json` e `countries.json` para os limites, `Earthlights_dmsp.jpg` e `ISS-67_City_lights_of_S%C3%A3o_Paulo,_Brazil.jpg` para as imagens noturnas. Os demais insumos estão no repositório. Execute no laboratório com Python, NumPy, opencv-python-headless 4.11.0.86 e FFmpeg com libx264. Os comandos substituem os arquivos derivados.
+
+```sh
+bash tools/render.sh /caminho/fontes
+mkdir -p /tmp/spla-master
+cp media/film/*.mp4 /tmp/spla-master/
+bash tools/web-cut.sh /tmp/spla-master
+python evidence/v5/verify-film.py
+```
+
+A composição final usa os filmes institucionais de 12 s em ambas as orientações, a partir do quadro 174. A passagem de volta à cidade termina antes da revelação da marca. Não se redesenhou o símbolo. As fontes institucionais seguem em avaliação privada, sem comprovação de direitos para publicação. Os [testes e vídeos](EVIDENCIAS.md) permitem revisão independente. A V4 foi preservada no commit `a81af15292e46a8e9c4c6e0c55975ef1ddfe1e83`. A reversão do commit V5 na branch experimental recupera os arquivos anteriores.
+
+## Histórico V4 · WOR-5 e handoff #279
 
 A rolagem parte do filme da Avenida Paulista, separa a linha dos prédios do céu, sobe ao horizonte, atravessa três bancos de nuvens e afasta a câmera do estado de São Paulo até mostrar Brasil, América do Sul e a Terra. A chegada gira o globo em direção ao Atlântico para destacar a curvatura das conexões. Arraste na horizontal, use os botões de rotação ou acione **Voltar a São Paulo**. A abertura usa o filme, o SVG, os tempos e as transições do logotipo da home. Há um botão para pular a abertura e um link para saltar direto ao globo.
 

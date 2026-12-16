@@ -1,3 +1,56 @@
+# SPLA · V5 · revisão privada de dois atos
+
+## Filmes e gravações completas
+
+| Dispositivo | Filme Full HD servido | Primeiro quadro | Sessão Playwright com entrada no Ato II |
+|---|---|---|---|
+| Vertical | [1080×1920](media/film/portrait.mp4) | [WebP](media/film/portrait.webp) | [390×844](evidence/v5/pt-390-844-normal.webm) |
+| Horizontal | [1920×1080](media/film/wide.mp4) | [WebP](media/film/wide.webp) | [1440×900 gravado em 960×600](evidence/v5/pt-1440-900-normal.webm) |
+
+Para avaliar nitidez use os filmes MP4. O Playwright faz outra compressão ao registrar a página. As sessões WebM incluem 25 segundos de reprodução autônoma, a dissolução, a leitura simulada do segundo ato e o globo. A primeira entrada é silenciosa. Use `?replay=1` no início da página para repetir.
+
+## Verificação técnica
+
+- [Abertura](evidence/v5/opening.log). Botão acessível por Enter, Escape, axe no diálogo, sessão já vista, rotação, preferência de movimento, economia de dados, acesso por âncora e falha do vídeo. A gravação verifica o fim do vídeo com 600 quadros, a posição de rolagem e a ausência de menus, cartões, personagens ou formulários no diálogo modal.
+- [Conteúdo](evidence/v5/content.log). Comparação dos textos das cinco seções PT/EN e dos arquivos originais com `a81af15`. [Qualidade dos filmes](evidence/v5/quality.log). Comparação com o primeiro quadro e os últimos 80 quadros da assinatura original, na mesma cadência. A diferença métrica inclui compressão e redimensionamento. [Proveniência](media/credits.txt) e [SHA-256](evidence/v5/sha256.txt).
+- [Matriz de 42 casos](evidence/v5/matrix.log). Português e inglês em 320×568, 390×844, 430×932, 568×320, 844×390, 932×430 e 1440×900. Modos normal, movimento reduzido e WebGL bloqueado. A leitura direta dispensa o filme. O teste compara retângulos de texto com tolerâncias de 2 e 4 px, limites do documento, largura, erros HTTP e violações automáticas do axe.
+- [Seis casos adicionais](evidence/v5/static.log). Acesso ao pôster e destino do CTA em PT e EN sem JS, com Save-Data e sem WebGL. [Globo](evidence/v5/orbit.log). Arraste, teclado, retorno, perda e recuperação do contexto, troca de preferência e redimensionamento.
+
+- [Pacote privado](evidence/v5/portable.log). A abertura e o globo foram testados por HTTP com os arquivos do pacote.
+
+## Comparação local
+
+Chromium 156 headless, SwiftShader, Playwright 1.62.1 e axe-core 4.10.3. Uma sessão gravada por tamanho, sem simulação de rede móvel. Na V4 o deslocamento move o filme. Na V5 o deslocamento começa depois da assinatura e mede a navegação institucional. Os intervalos entre callbacks de animação cobrem os mesmos 15,5 s de rolagem, com cargas de trabalho distintas. A perda de quadros do vídeo vem de getVideoPlaybackQuality e é reportada separadamente.
+
+| Versão e largura | LCP até a rolagem | CLS | Bytes | Intervalos >50,1 ms | p95 | Máximo | Quadros de vídeo descartados |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| V4 · 390 px | 9.244 ms | 0.0000 | 5.121.251 | 1/904 | 17 ms | 67 ms | — |
+| V5 · 390 px | 600 ms | 0.0000 | 14.384.458 | 0/930 | 17 ms | 33 ms | 9/600 |
+| V4 · 1440 px | 9.424 ms | 0.0000 | 6.288.248 | 26/620 | 50 ms | 100 ms | — |
+| V5 · 1440 px | 472 ms | 0.0019 | 14.356.977 | 1/922 | 17 ms | 100 ms | 4/600 |
+
+[Registros V4](evidence/v4/film.log) · [Registros V5](evidence/v5/film.log) · [V5 antes do preparo ocioso](evidence/v5/before-idle.log). A transferência de recursos usa Resource Timing. O LCP mede a pintura do maior elemento observado, sem indicar que o visitante já terminou o filme. O acesso imediato continua disponível ao pular. O arquivo Full HD aumenta o volume de dados na primeira sessão. A medição tem ruído de CPU e captura.
+
+Sem reprodução, o intervalo de LCP foi de 152 a 1.328 ms. A transferência variou entre 745.762 e 1.545.110 bytes.
+
+### Reprodução e revisão
+
+Sirva a raiz com `python3 -m http.server 3000 --bind 127.0.0.1`. Com Chromium em /usr/bin/chromium, FFmpeg do Playwright, Node e dependências descritas acima, execute no laboratório.
+
+```sh
+python evidence/v5/content.py
+python evidence/v5/verify-film.py
+node evidence/v5/opening.cjs
+node evidence/v5/check.cjs
+node evidence/v5/static.cjs
+node evidence/v5/orbit.cjs
+node evidence/v5/check.cjs --record
+```
+
+A revisão de Joël e Maple deve considerar a leitura da avenida, a transição da malha urbana à fotografia orbital e o instante da assinatura. Para a revisão técnica posterior de Claude, conferir isolamento dos atos, acesso sem JavaScript, rede móvel, memória e perda de contexto. A validação de dispositivos físicos e Safari/iOS, a liberação dos ativos institucionais e as aprovações criativa e técnica permanecem pendentes.
+
+---
+
 # Evidências · V4 · WOR-5 · 16/12/2026
 
 [Vídeo mobile](evidence/v4/pt-390-844-normal.webm) · [Vídeo desktop](evidence/v4/pt-1440-900-normal.webm) · [Quadros mobile](evidence/v4/mobile.jpg) · [Quadros desktop](evidence/v4/desktop.jpg)

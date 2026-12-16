@@ -41,7 +41,6 @@ body {
 :where(a, button):focus-visible { outline: 2px solid var(--lab-gold); outline-offset: 4px; }
 .lab-skip:focus-visible { outline-color: white; }
 .story { isolation: isolate; }
-.stage { display: none; }
 .scene {
   position: relative;
   display: grid;
@@ -52,12 +51,12 @@ body {
 .scene-city {
   align-items: end;
   padding-bottom: clamp(3.75rem, 12svh, 9rem);
-  background: linear-gradient(90deg, #070b14d9, transparent), linear-gradient(0deg, #070b14d9, transparent 75%), url("../assets/media/hero/paulista-desktop-1280.webp") center / cover;
+  background: linear-gradient(90deg, #070b14d9, transparent), linear-gradient(0deg, #070b14d9, transparent 75%), url("media/film/wide.webp") center / cover;
 }
 .scene-cloud {
   text-align: center;
   place-items: center;
-  background: radial-gradient(ellipse at 50% 95%, #775267, #151b36 60%, var(--lab-night));
+  background: radial-gradient(ellipse at 50% 95%, #384961, #112441 60%, var(--lab-night));
 }
 .scene-orbit { background: radial-gradient(ellipse at 75% 50%, #142b4b, var(--lab-night) 65%); }
 .copy { position: relative; max-width: 38rem; }
@@ -111,7 +110,6 @@ body {
   right: var(--gutter);
 }
 .orbit-fallback { background: url("media/earth-poster.webp") center / contain no-repeat; }
-.has-story .orbit-fallback { background: none; pointer-events: none; }
 .globe-actions { margin: 0 0 1.4rem; }
 .globe-actions p { margin: 0 0 .65rem; font-size: .95rem; }
 .globe-buttons button {
@@ -126,39 +124,6 @@ body {
   cursor: pointer;
 }
 .globe-buttons button:hover { border-color: var(--lab-gold); }
-.has-story .stage {
-  display: block;
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  margin-bottom: -100svh;
-  overflow: clip;
-  pointer-events: none;
-  background: #070b14;
-}
-.has-story .scene { background: none; pointer-events: none; }
-.has-story .scene :is(a, button) { pointer-events: auto; }
-.stage :is(.city, .city img, .sky, .stars, .cloud) { position: absolute; inset: 0; width: 100%; height: 100%; }
-.city img { object-fit: cover; object-position: 50% 58%; }
-.city::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #070b14ae, transparent 85%), linear-gradient(0deg, #070b14ef, transparent 80%);
-}
-.sky { background: radial-gradient(ellipse at 52% 95%, #95617a, #493a65 36%, #121a34 70%, #070b14 97%); }
-.stars {
-  background: radial-gradient(ellipse at 72% 55%, #203f64, #070b14 68%);
-}
-.stars::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: .45;
-  background-image: radial-gradient(circle at 18% 17%, #fff 1px, transparent 1.6px), radial-gradient(circle at 81% 68%, #b9d7ee 1px, transparent 1.5px), radial-gradient(circle at 29% 42%, #fff .5px, transparent 1.3px);
-  background-size: 171px 209px, 277px 213px, 117px 93px;
-}
-.globe { opacity: 0; }
 .globe canvas, .earth-poster { position: absolute; inset: 0; width: 100%; height: 100%; }
 .earth-poster { padding: 0; }
 .globe canvas { opacity: 0; }
@@ -168,7 +133,7 @@ body {
 .globe.is-interactive canvas:active { cursor: grabbing; }
 @media (max-width: 720px), (max-height: 510px) and (orientation: portrait) {
   .scene-city {
-    background: linear-gradient(0deg, #070b14ed, transparent 95%), url("../assets/media/hero/paulista-mobile-768.webp") center / cover;
+    background: linear-gradient(0deg, #070b14ed, transparent 95%), url("media/film/portrait.webp") center / cover;
   }
   .scene-orbit {
     align-content: start;
@@ -211,24 +176,6 @@ body {
 .tutor-grid figure { margin: 0; min-width: 0; }
 .tutor-grid img { display: block; width: 100%; aspect-ratio: 4 / 7; height: auto; max-height: 42svh; object-fit: cover; object-position: center 35%; border-radius: 8px; }
 .tutor-grid figcaption { margin-top: .5rem; font-size: .9rem; line-height: 1.35; }
-.stage .handoff-frame {
-  object-position: center 58%;
-  pointer-events: none;
-  transform: scale(1.06);
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 1.8s ease-in-out, transform 2s ease-out;
-}
-.stage .handoff-frame.is-dissolving { opacity: 0; transform: scale(1); }
-.stage:has(.handoff-frame) .city img { animation: approach 2.6s ease-out; }
-@keyframes approach { from { transform: scale(1.1); } }
-.has-story .cloud { background-size: cover; opacity: 0; }
-.has-story .cloud-far { background-image: url("media/far.webp"); background-position: 20% 50%; }
-.has-story .cloud-mid { background-image: url("media/mid.webp"); background-position: 74% 45%; }
-.has-story .cloud-near { background-image: url("media/near.webp"); background-position: 42% 70%; }
 .scene-orbit .copy { padding: clamp(.8rem,2vw,1.5rem); background: #070b14d9; border-radius: 8px; }
 .copy .pilot-state { margin: .7rem 0; font-size: .85rem; font-weight: 700; color: var(--lab-gold); }
 .final-brand img { width: 130px; height: auto; display: block; }
@@ -251,7 +198,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
  .scene:not(.scene-city) { min-height: auto; }
  .scene-orbit { min-height: 65svh; }
- .stage .handoff-frame { transition: none; }
 }
 
 .credit { display: inline-block; margin-top: 1rem; font-size: .8rem; color: inherit; }
@@ -261,73 +207,17 @@ body {
 .scene-cloud .copy { padding: 1rem; background: #070b14ce; border-radius: 8px; }
 .tutor-grid img { object-fit: contain; }
 @media (max-width: 720px) {
-  /* End the sticky interval at orbit so the globe scrolls away with its controls. */
-  .has-story .flight { margin-bottom: -100svh; }
-  .has-story .flight::after { content: ""; display: block; height: 100svh; }
   .copy h2 { font-size: clamp(1.7rem, 8vw, 3.6rem); }
   .tutor-grid { max-width: min(100%, 44svh); }
   .scene-city { padding-top: 7rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .stage:has(.handoff-frame) .city img { animation: none; }
 }
 @media (min-width: 721px) {
   .scene-city .copy { max-width: 46rem; }
   .scene-city { padding-top: 7rem; }
   .tutor-grid { max-width: min(32rem, 51svh); }
 }
-.has-story .scene-cloud .credit { pointer-events: auto; }
-html:not(.has-story) .credit { display: none; }
-html.opening-pending { background: var(--lab-night); }
-.opening-pending body { opacity: 0; }
-
-/* Flight plates are absent from the lightweight, static reading path. */
-.ascent { display: none; }
-.has-story .ascent { display: block; pointer-events: none; position: relative; }
-.waypoint {
-  min-height: 95svh;
-  display: flex;
-  align-items: end;
-  margin: 0;
-  padding: 0 var(--gutter) 13svh;
-  box-sizing: border-box;
-}
-.waypoint span {
-  color: var(--lab-ink);
-  font-size: clamp(1.1rem, 3vw, 2rem);
-  border-left: 3px solid var(--lab-gold);
-  padding: .5em .9em;
-  background: #060d1de6;
-}
-.has-story .stage { perspective: 150svh; }
-.has-story .city { transform-origin: 55% 40%; }
-.has-story .skyline {
-  position: absolute;
-  inset: 0;
-  background: url("media/skyline.webp") 50% 38% / cover;
-}
-.has-story .sky { background: linear-gradient(#0c1a36, #7d5265 42%, #152039); }
-.atlas { position: absolute; inset: 0; opacity: 0; display: grid; place-items: center; }
-.atlas > div { position: absolute; width: min(100vw,100svh); aspect-ratio: 1; background-size: contain; }
-.has-story .world { background-image: url("media/earth-poster.webp"); }
-.has-story .state { background-image: url("media/state.webp"); }
-.has-story .brazil { background-image: url("media/brazil.webp"); }
-.atlas .origin {
-  width: 8px;
-  border-radius: 50%;
-  background: #ffda48;
-  box-shadow: 0 0 0 5px #ffcd324d, 0 0 16px 4px #ffcb21;
-}
 .globe canvas, .earth-poster { transition: opacity .45s ease; }
 .routes-note { color: var(--lab-gold); }
-.has-story .cloud { background-size: contain; background-repeat: no-repeat; }
-@media (orientation: portrait) {
-  .has-story .stage .cloud {
-    width: 180%;
-    left: -40%;
-    background-position: center;
-  }
-}
 .globe::after {
   content: "";
   position: absolute;
@@ -335,9 +225,7 @@ html.opening-pending { background: var(--lab-night); }
   background: radial-gradient(circle closest-side, transparent 66%, #2083f44d 78%, #75bdff99 80%, #338fff21 81%, transparent 87%);
   pointer-events: none;
 }
-.facades {
-  mask: url("media/facades.svg") 50% 58% / cover no-repeat;
-}
-@media (orientation: portrait) {
-  .facades { mask-image: url("media/facades-portrait.svg"); }
+.globe.is-ready { background: none; }
+@media (prefers-reduced-motion: reduce) {
+  .globe canvas, .earth-poster { transition: none; }
 }

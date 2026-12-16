@@ -1,0 +1,2 @@
+portrait (1080, 1920) 600 frames @24fps, mean absolute channel error first frame vs poster 2.62, worst signature frame 2.30
+wide (1920, 1080) 600 frames @24fps, mean absolute channel error first frame vs poster 2.77, worst signature frame 2.47

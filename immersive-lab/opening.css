@@ -1,0 +1,45 @@
+html.opening-pending { background: #070b14; }
+.opening-pending body { visibility: hidden; }
+html:has(.entrada[open]) { overflow: hidden; }
+dialog.entrada:not([open]) { display: none; }
+dialog.entrada {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  padding: 0;
+  color: #fff;
+  opacity: 1;
+  transition: opacity .95s ease-in-out;
+}
+.entrada::backdrop { background: transparent; }
+.entrada video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.entrada.is-exiting { opacity: 0; }
+.entrada.is-skipped { transition-duration: .18s; }
+/* Keep the entire network and the original signature within the frame. */
+@media (min-aspect-ratio: 2/1), (max-aspect-ratio: 4/9),
+       (min-aspect-ratio: 7/10) and (max-aspect-ratio: 7/5) {
+  .entrada video { object-fit: contain; }
+}
+.entrada.reframed video { object-fit: contain; }
+.entrada .entrada__skip {
+  opacity: 1;
+  color: #fff;
+  background: #070b14c9;
+  border: 1px solid #edc752b3;
+  padding-inline: 1.15rem;
+  border-radius: 2rem;
+  font-size: .95rem;
+  min-width: 64px;
+}
+.entrada .entrada__skip:focus-visible { outline: 3px solid #f5c518; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  dialog.entrada { transition: none; }
+}
