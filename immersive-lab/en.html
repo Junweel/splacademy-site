@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#070B14">
+  <title>From São Paulo to the world! · SPLA</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="preload" as="image" href="../assets/img/brand/logo-horizontal.svg">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/theme-v4.css">
+  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="opening.css">
+  <script>
+    // Hide the first paint only until the module can choose a reading path.
+    if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      document.documentElement.classList.add('opening-pending');
+      setTimeout(() => document.documentElement.classList.remove('opening-pending'), 1800);
+    }
+  </script>
+  <script type="module" src="story.js"></script>
+</head>
+<body>
+  <a class="lab-skip" href="#orbita">Skip to the globe</a>
+  <header class="lab-top">
+    <a href="../en/"><img class="logo__mark" src="../assets/img/brand/logo-horizontal.svg" width="160" height="50" alt="São Paulo Languages Academy"></a>
+    <nav aria-label="SPLA">
+      <a href="../en/">Main website</a>
+      <a href="./" hreflang="pt-BR" lang="pt-BR">PT</a>
+    </nav>
+  </header>
+  <main id="paulista">
+    <div class="story">
+      <section class="scene scene-city" aria-labelledby="city-title">
+        <div class="copy">
+          <p class="location"><span></span>Paulista Avenue · São Paulo</p>
+          <h1 id="city-title">From São Paulo<br>to the <em>world!</em></h1>
+          <p class="hero-value">Corporate English for real meetings, presentations and negotiations.</p><p class="brand-signature">The metropolis of your voice</p>
+          <a class="lab-button" href="#desafio">Explore the experience <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+      <section class="scene scene-challenge" id="desafio" tabindex="-1" aria-labelledby="challenge-title">
+        <div class="copy scene-panel"><p class="location"><span></span>Corporate English</p><h2 id="challenge-title">The next global call starts here.</h2><p>When English becomes a barrier, expertise goes unheard. Help your team prepare for real conversations at work.</p></div>
+      </section>
+      <section class="scene scene-tutors" id="tutores" tabindex="-1" aria-labelledby="tutor-title">
+        <div class="copy scene-panel">
+          <p class="location"><span></span>SPLA · AI</p><h2 id="tutor-title">Meet Marie and Alan.</h2><p>AI-powered conversational practice for the English your team needs at work.</p>
+          <div class="tutor-grid">
+            <figure><img src="media/marie-james-v2.webp" alt="Marie" width="720" height="1260" loading="lazy" decoding="async"><figcaption>Marie · AI tutor</figcaption></figure>
+            <figure><img src="media/alan-james-aligned.webp" alt="Alan" width="1088" height="1920" loading="lazy" decoding="async"><figcaption>Alan · corporate conversation</figcaption></figure>
+          </div>
+        </div>
+      </section>
+      <section class="scene scene-cloud" id="nuvens" tabindex="-1" aria-labelledby="cloud-title">
+        <div class="copy">
+          <p class="location"><span></span>Above São Paulo</p>
+          <h2 id="cloud-title">Connecting your voice to the rhythm of the world.</h2>
+          <a class="credit" href="media/credits.txt" lang="en">© Marek Slusarczyk · Thomas Bresson · CC BY 3.0</a>
+        </div>
+      </section>
+      <section class="scene scene-orbit" id="orbita" tabindex="-1" aria-labelledby="orbit-title">
+        <div class="orbit-fallback globe" role="img" aria-label="Earth globe centred on São Paulo">
+          <img class="earth-poster" src="media/earth-poster.webp" alt="" width="960" height="960" loading="lazy">
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <div class="copy">
+          <p class="location"><span></span>São Paulo · Brazil</p>
+          <h2 id="orbit-title">Prepare your team for the world.</h2>
+          <p class="pilot-state">Corporate pilot · in development</p><p>Explore corporate English practice built around real work situations. Register your interest in the SPLA pilot.</p>
+          <div class="globe-actions" role="group" aria-label="Earth globe centred on São Paulo" hidden>
+            <p>Drag horizontally or use the buttons to rotate the globe.</p>
+            <p class="routes-note">Illustrative connections from São Paulo to world capitals.</p>
+            <div class="globe-buttons">
+              <button type="button" data-turn="-1" aria-label="Rotate left">←</button>
+              <button type="button" data-turn="0">Return to São Paulo</button>
+              <button type="button" data-turn="1" aria-label="Rotate right">→</button>
+            </div>
+          </div>
+          <div class="final-brand"><img src="../assets/img/brand/logo-horizontal.svg" width="160" height="50" alt="São Paulo Languages Academy"><p class="brand-signature">The metropolis of your voice</p></div>
+          <div class="links">
+            <a class="lab-button" href="../contato/#diagnostico" hreflang="pt-BR">Discuss the corporate pilot (PT) <span aria-hidden="true">↗</span></a>
+            <a href="#paulista">Back to Paulista <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog class="entrada" aria-label="SPLA cinematic opening">
+    <video muted playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
+    <button type="button" class="entrada__skip" autofocus>Skip</button>
+  </dialog>
+</body>
+</html>

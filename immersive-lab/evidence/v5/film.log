@@ -1,0 +1,3 @@
+156.0.8078.79
+pt-390-844-normal {"lcp":600,"cls":0,"obstructions":0,"samples":93,"video":{"seconds":25,"width":1080,"height":1920,"decoded":600,"dropped":9},"openingLcp":600,"frames":930,"over50":0,"p95":17,"max":33,"bytes":14384458,"issues":[],"errors":[]}
+pt-1440-900-normal {"lcp":472,"cls":0.0018511520322948816,"obstructions":0,"samples":95,"video":{"seconds":25,"width":1920,"height":1080,"decoded":600,"dropped":4},"openingLcp":472,"frames":922,"over50":1,"p95":17,"max":100,"bytes":14356977,"issues":[],"errors":[]}

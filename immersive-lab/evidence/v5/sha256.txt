@@ -1,0 +1,8 @@
+6b3386102171bd69cc108082f5935e20f59b0ce0d355fa97e44dee189f391d05  media/film/portrait.mp4
+6435fb157ccd0758b178fbdf23cf2710a9a41636bba75336307d8806f4ae71b5  media/film/portrait.webp
+1c5acf253e2bfa85951155132af3bd8aca90f380d55337fcf57a6acbfaa7ad2a  media/film/wide.mp4
+69f2f532d3e6e0dfd8e1750ed3e3fb0a9a717390b19a17ff4c67a16c0fb8422d  media/film/wide.webp
+95f0c5b6d65786402555548c62fb501235cb7d722d68bca643f3439e8d8dee02  ../assets/media/cidade-loop.mp4
+1d889e55ca744817b2f6d44896eaa80d784b463b85ded5aa1a5a28647097a38f  ../assets/media/entrada-16x9.mp4
+04f5f7a199f2328a1d5393f822e06b0c690e9ca73e3e128b80828458353b7f2d  ../assets/media/entrada-9x16.mp4
+73fd510cc8aebd1688e3989dd00cd8ad1c4f6af3008cf7e076da0a2fdfed719f  ../assets/img/brand/logo-horizontal.svg
