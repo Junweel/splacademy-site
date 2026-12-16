@@ -6,7 +6,19 @@ O protótipo experimental está em [português](index.html) e [inglês](en.html)
 python -m http.server 3000
 ```
 
-A composição parte da Avenida Paulista ao crepúsculo. A rolagem sobe o enquadramento, atravessa três camadas de nuvens e aproxima o globo, inicialmente centrado em São Paulo. Arraste na horizontal, use os botões de rotação ou acione **Voltar a São Paulo**. A abertura usa o filme, o SVG, os tempos e as transições do logotipo da home. Há um botão para pular a abertura e um link para saltar direto ao globo.
+## V4 · WOR-5 e handoff #279
+
+A rolagem parte do filme da Avenida Paulista, separa a linha dos prédios do céu, sobe ao horizonte, atravessa três bancos de nuvens e afasta a câmera do estado de São Paulo até mostrar Brasil, América do Sul e a Terra. A chegada gira o globo em direção ao Atlântico para destacar a curvatura das conexões. Arraste na horizontal, use os botões de rotação ou acione **Voltar a São Paulo**. A abertura usa o filme, o SVG, os tempos e as transições do logotipo da home. Há um botão para pular a abertura e um link para saltar direto ao globo.
+
+O percurso usa composição 2,5D com fotografias e mapas em perspectiva até a passagem para o globo 3D. Não há uma tomada aérea única ou uma reconstrução métrica dos edifícios. As duas máscaras SVG seguem as silhuetas das fotos institucionais. O primeiro plano desce independentemente do horizonte. A fotografia aérea recebeu tratamento de cor de crepúsculo. As nuvens preservam um corredor central e não cobrem toda a tela para trocar de cena.
+
+Os mapas usam a mesma câmera do globo, a 4,32 raios e com campo vertical de 33°, centrada em 23,55° S e 46,63° O. Os três recortes compartilham projeção, centro e escala exponencial. A órbita desloca o centro óptico para o Atlântico. Os 20 arcos amarelos são ilustrativos. Os pontos de controle seguem círculos máximos com elevação senoidal. As malhas são agrupadas em três chamadas de desenho para núcleos, halos e destinos. A renderização ocorre sob demanda, com largura máxima de 640 pixels no buffer. Os modos estáticos preservam o texto e o destino do piloto.
+
+### Ativos e reprodução
+
+As [fontes, licenças e hashes](media/credits.txt) cobrem a fotografia de Marek Ślusarczyk, as nuvens de Thomas Bresson, a imagem da NASA/GSFC e os limites Natural Earth. Para reproduzir os mapas, coloque os originais do horizonte e da Terra como `5.jpg` e `9.jpg`, e os GeoJSON de estados e países como `states.json` e `countries.json` em uma pasta externa. No laboratório execute `python tools/plates.py CAMINHO_DA_PASTA` com NumPy e Pillow. O script verifica os quatro hashes e substitui os WebP derivados.
+
+O módulo local pode ser recompilado com Three.js 0.183.2 e esbuild 0.27.3 disponíveis no projeto via `esbuild vendor/core-entry.js --bundle --minify --format=esm --outfile=vendor/three-globe-core.js`. Não há dependência de API externa durante a navegação.
 
 ## Integração e dependências
 
@@ -14,14 +26,14 @@ A composição parte da Avenida Paulista ao crepúsculo. A rolagem sobe o enquad
 - O GitHub Pages foi consultado e usa `main:/`. A rota experimental tem `noindex` e fica fora da navegação institucional. O diff da PR deve se limitar a `immersive-lab/`.
 - A referência Montfort Group orientou o ritmo de subida, passagem atmosférica e revelação por rolagem. O domínio consultado e o Linear estavam inacessíveis pela rede do ambiente, então a interpretação se baseou na ordem WOR-5 e no escopo do README original. A fotografia, o filme e a marca vêm do próprio SPLA. O filme e as imagens da Paulista são recursos provisórios para avaliação criativa e de direitos.
 - GSAP e ScrollTrigger **3.15.1** são os arquivos já versionados pelo site, sob a [licença padrão do GSAP](https://gsap.com/standard-license/). Uma timeline usa o deslocamento nativo como relógio. Lenis foi avaliado e dispensado para preservar rolagem, âncoras e gestos nativos.
-- Three.js **0.183.2** usa WebGL2 e é carregado perto da órbita, após detectar suporte. O módulo local foi empacotado em ESM com esbuild **0.27.3**, usando os exports nomeados em `globe.js` como ponto de entrada. A [licença MIT](vendor/THREE-LICENSE.txt) acompanha o módulo. A textura e o pôster foram rasterizados a partir de `world-atlas@2.0.2/land-110m.json`, com contornos [Natural Earth 1:110m, domínio público](https://www.naturalearthdata.com/about/terms-of-use/). As nuvens usam três fotografias de Thomas Bresson sob [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), com [fontes, alterações e hashes dos originais](media/credits.txt).
+- Three.js **0.183.2** usa WebGL2 e é carregado perto da órbita, após detectar suporte. O módulo local foi empacotado em ESM com esbuild **0.27.3**, usando os exports nomeados em `globe.js` como ponto de entrada. A [licença MIT](vendor/THREE-LICENSE.txt) acompanha o módulo. A textura e o pôster da V4 derivam da imagem NASA/GSFC. As nuvens usam três fotografias de Thomas Bresson sob [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), com [fontes, alterações e hashes dos originais](media/credits.txt).
 - O globo renderiza sob demanda, com DPR limitado a 1 em dispositivos de ponteiro impreciso e a 1,5 nos demais. Há pôster estático sem WebGL e durante perda de contexto. A versão estática também funciona sem JavaScript, com movimento reduzido ou economia de dados. A versão inglesa indica que o diagnóstico de destino está em português.
 
 ## Evidências e revisão
 
 Consulte [a matriz de testes e as capturas](EVIDENCIAS.md). Para a revisão independente, o ChatGPT pode avaliar a continuidade do percurso e a fidelidade à marca. Claude pode revisar o isolamento da rota, a gestão de recursos WebGL e os casos de regressão.
 
-## Revisão v3 · handoff #162
+## Histórico da revisão v3 · handoff #162
 
 O percurso PT/EN mantém origem, desafio corporativo, Marie e Alan, transformação e conversão. Mantivemos o slogan, as assinaturas, o filme e a animação do logotipo. A saída combina o último quadro decodificado, posicionado como o vídeo a 58%, com uma redução gradual de escala da Paulista. A dissolução começa durante a saída da marca. Os enquadramentos de origem continuam distintos.
 

@@ -1,3 +1,44 @@
+# Evidências · V4 · WOR-5 · 16/12/2026
+
+[Vídeo mobile](evidence/v4/pt-390-844-normal.webm) · [Vídeo desktop](evidence/v4/pt-1440-900-normal.webm) · [Quadros mobile](evidence/v4/mobile.jpg) · [Quadros desktop](evidence/v4/desktop.jpg)
+
+## Comparação com f39651f
+
+Chromium 156.0.8078.79 em modo headless com SwiftShader, Playwright 1.62.1, axe-core 4.10.3. Cada gravação inclui a abertura original e 15,5 segundos de rolagem programática até o CTA. A V4 percorre mais distância no mesmo intervalo. Os resultados da V3 são os registros da revisão anterior. Uma amostra por janela, sob carga variável, sem aparelho físico.
+
+| Versão e janela | LCP antes da rolagem | CLS | Bytes transferidos | Intervalos >50,1 ms | p95 | Máximo |
+|---|---:|---:|---:|---:|---:|---:|
+| V3 · 390×844 | 9.272 ms | 0 | 4.284.797 | 0/925 | 17 ms | 50 ms |
+| V4 · 390×844 | 9.244 ms | 0 | 5.121.251 | 1/904 | 17 ms | 67 ms |
+| V3 · 1440×900 | 9.412 ms | 0 | 5.451.621 | 10/545 | 50 ms | 100 ms |
+| V4 · 1440×900 | 9.424 ms | 0 | 6.288.248 | 26/620 | 50 ms | 100 ms |
+
+[Dados V3](evidence/v3/film.log) · [Dados V4](evidence/v4/film.log). A soma de transferSize considera navegação e recursos. A métrica openingLcp é anterior à rolagem. O LCP final do log continua a receber candidatos durante a automação. A marca animada foi o último candidato observado durante a abertura móvel. O tempo de entrada permanece elevado com o filme. Os novos mapas, horizonte e textura aumentaram a transferência em cerca de 0,84 MB. O p95 permaneceu igual, com mais intervalos lentos no desktop. Ainda há risco de solavancos. O vídeo é silencioso como a abertura.
+
+## Regressão
+
+- [Matriz Playwright e axe](evidence/v4/matrix.log). 42 combinações de PT/EN, sete janelas (320×568, 390×844, 430×932, 568×320, 844×390, 932×430, 1440×900) e três modos (normal, movimento reduzido, WebGL bloqueado). Sem violações automáticas, colisões de texto, saída dos limites do documento, erros HTTP ou rolagem horizontal detectados. O teste de linhas tolera interseções de até 2 px horizontais e 4 px verticais. A matriz pula a abertura e utiliza servidor local.
+- [Seis regressões estáticas](evidence/v4/static.log). Pôster e CTA em PT e EN sem JavaScript, sem WebGL e com Save-Data. Nenhum formulário enviado.
+- [Trajetória](evidence/v4/flight.log). 61 posições em cada uma de cinco janelas. O teste mede a coincidência de centros em até 1,5 px, o afastamento sem reversão dentro da tolerância de 2 px, a exposição das camadas e a largura do documento. As imagens de satélite usam o mesmo eixo óptico. A transição urbana é uma composição fotográfica.
+- [Globo](evidence/v4/orbit.log). Arraste, teclado, retorno à origem, perda e restauração do contexto, troca de preferência de movimento e redimensionamento. [Pacote portátil](evidence/v4/portable.log) verificado após extração via HTTP local. O navegador gerenciado bloqueia file://.
+- A conferência visual cobre amostras dos vídeos. Safari/iOS, Android físico, licenças dos ativos institucionais e aprovação de Joël e Maple permanecem pendentes.
+
+## Reproduzir
+
+Sirva a raiz com `python3 -m http.server 3000 --bind 127.0.0.1`. Com as versões acima, Chromium em /usr/bin/chromium e FFmpeg disponível para o Playwright, use outro terminal.
+
+```sh
+cd immersive-lab/evidence/v4
+node check.cjs
+node static.cjs
+node flight.cjs
+node orbit.cjs
+node check.cjs --record
+```
+
+---
+
+
 # Evidências · revisão v3 · 13/12/2026
 
 [Vídeo 390 × 844](evidence/v3/pt-390-844-normal.webm) · [Vídeo 1440 × 900](evidence/v3/pt-1440-900-normal.webm) · [Quadros mobile](evidence/v3/mobile.jpg) · [Quadros desktop](evidence/v3/desktop.jpg)

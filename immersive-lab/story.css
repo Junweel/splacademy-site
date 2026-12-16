@@ -110,7 +110,7 @@ body {
   top: calc((100% - var(--globe-size)) / 2);
   right: var(--gutter);
 }
-.orbit-fallback { background: url("media/earth-poster.webp") center / 80% no-repeat; }
+.orbit-fallback { background: url("media/earth-poster.webp") center / contain no-repeat; }
 .has-story .orbit-fallback { background: none; pointer-events: none; }
 .globe-actions { margin: 0 0 1.4rem; }
 .globe-actions p { margin: 0 0 .65rem; font-size: .95rem; }
@@ -160,10 +160,10 @@ body {
 }
 .globe { opacity: 0; }
 .globe canvas, .earth-poster { position: absolute; inset: 0; width: 100%; height: 100%; }
-.earth-poster { padding: 10%; filter: drop-shadow(0 0 24px #428fb975); }
+.earth-poster { padding: 0; }
 .globe canvas { opacity: 0; }
 .globe.is-ready canvas { opacity: 1; }
-.globe.is-ready .earth-poster { visibility: hidden; }
+.globe.is-ready .earth-poster { opacity: 0; }
 .globe.is-interactive canvas { pointer-events: auto; touch-action: pan-y pinch-zoom; cursor: grab; }
 .globe.is-interactive canvas:active { cursor: grabbing; }
 @media (max-width: 720px), (max-height: 510px) and (orientation: portrait) {
@@ -211,8 +211,9 @@ body {
 .tutor-grid figure { margin: 0; min-width: 0; }
 .tutor-grid img { display: block; width: 100%; aspect-ratio: 4 / 7; height: auto; max-height: 42svh; object-fit: cover; object-position: center 35%; border-radius: 8px; }
 .tutor-grid figcaption { margin-top: .5rem; font-size: .9rem; line-height: 1.35; }
-.city .handoff-frame {
+.stage .handoff-frame {
   object-position: center 58%;
+  pointer-events: none;
   transform: scale(1.06);
   position: absolute;
   inset: 0;
@@ -221,8 +222,8 @@ body {
   object-fit: cover;
   transition: opacity 1.8s ease-in-out, transform 2s ease-out;
 }
-.city .handoff-frame.is-dissolving { opacity: 0; transform: scale(1); }
-.city:has(.handoff-frame) img { animation: approach 2.6s ease-out; }
+.stage .handoff-frame.is-dissolving { opacity: 0; transform: scale(1); }
+.stage:has(.handoff-frame) .city img { animation: approach 2.6s ease-out; }
 @keyframes approach { from { transform: scale(1.1); } }
 .has-story .cloud { background-size: cover; opacity: 0; }
 .has-story .cloud-far { background-image: url("media/far.webp"); background-position: 20% 50%; }
@@ -250,7 +251,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
  .scene:not(.scene-city) { min-height: auto; }
  .scene-orbit { min-height: 65svh; }
- .city .handoff-frame { transition: none; }
+ .stage .handoff-frame { transition: none; }
 }
 
 .credit { display: inline-block; margin-top: 1rem; font-size: .8rem; color: inherit; }
@@ -268,7 +269,7 @@ body {
   .scene-city { padding-top: 7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .city:has(.handoff-frame) img { animation: none; }
+  .stage:has(.handoff-frame) .city img { animation: none; }
 }
 @media (min-width: 721px) {
   .scene-city .copy { max-width: 46rem; }
@@ -279,3 +280,64 @@ body {
 html:not(.has-story) .credit { display: none; }
 html.opening-pending { background: var(--lab-night); }
 .opening-pending body { opacity: 0; }
+
+/* Flight plates are absent from the lightweight, static reading path. */
+.ascent { display: none; }
+.has-story .ascent { display: block; pointer-events: none; position: relative; }
+.waypoint {
+  min-height: 95svh;
+  display: flex;
+  align-items: end;
+  margin: 0;
+  padding: 0 var(--gutter) 13svh;
+  box-sizing: border-box;
+}
+.waypoint span {
+  color: var(--lab-ink);
+  font-size: clamp(1.1rem, 3vw, 2rem);
+  border-left: 3px solid var(--lab-gold);
+  padding: .5em .9em;
+  background: #060d1de6;
+}
+.has-story .stage { perspective: 150svh; }
+.has-story .city { transform-origin: 55% 40%; }
+.has-story .skyline {
+  position: absolute;
+  inset: 0;
+  background: url("media/skyline.webp") 50% 38% / cover;
+}
+.has-story .sky { background: linear-gradient(#0c1a36, #7d5265 42%, #152039); }
+.atlas { position: absolute; inset: 0; opacity: 0; display: grid; place-items: center; }
+.atlas > div { position: absolute; width: min(100vw,100svh); aspect-ratio: 1; background-size: contain; }
+.has-story .world { background-image: url("media/earth-poster.webp"); }
+.has-story .state { background-image: url("media/state.webp"); }
+.has-story .brazil { background-image: url("media/brazil.webp"); }
+.atlas .origin {
+  width: 8px;
+  border-radius: 50%;
+  background: #ffda48;
+  box-shadow: 0 0 0 5px #ffcd324d, 0 0 16px 4px #ffcb21;
+}
+.globe canvas, .earth-poster { transition: opacity .45s ease; }
+.routes-note { color: var(--lab-gold); }
+.has-story .cloud { background-size: contain; background-repeat: no-repeat; }
+@media (orientation: portrait) {
+  .has-story .stage .cloud {
+    width: 180%;
+    left: -40%;
+    background-position: center;
+  }
+}
+.globe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle closest-side, transparent 66%, #2083f44d 78%, #75bdff99 80%, #338fff21 81%, transparent 87%);
+  pointer-events: none;
+}
+.facades {
+  mask: url("media/facades.svg") 50% 58% / cover no-repeat;
+}
+@media (orientation: portrait) {
+  .facades { mask-image: url("media/facades-portrait.svg"); }
+}

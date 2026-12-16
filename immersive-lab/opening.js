@@ -39,7 +39,7 @@ export function playOpening(onDone = () => {}) {
         handoff.height = video.videoHeight;
         handoff.className = 'handoff-frame';
         handoff.getContext('2d').drawImage(video, 0, 0);
-        document.querySelector('.city').append(handoff);
+        document.querySelector('.stage').append(handoff);
       } catch { handoff?.remove(); handoff = undefined; }
     }
     video.pause();

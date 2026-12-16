@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#070B14">
   <title>De São Paulo para o mundo! · SPLA</title>
   <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="preload" as="image" href="../assets/img/brand/logo-horizontal.svg">
   <link rel="stylesheet" href="../assets/css/site.css">
   <link rel="stylesheet" href="../assets/css/theme-v4.css">
   <link rel="stylesheet" href="story.css">
@@ -34,6 +35,7 @@
     <div class="story">
       <div class="flight">
       <div class="stage">
+        <div class="skyline" aria-hidden="true"></div>
         <picture class="city" aria-hidden="true">
           <source media="(orientation: portrait)" type="image/avif" srcset="../assets/media/hero/paulista-mobile-768.avif">
           <source type="image/avif" srcset="../assets/media/hero/paulista-desktop-768.avif 768w, ../assets/media/hero/paulista-desktop-1920.avif 1920w" sizes="100vw">
@@ -41,6 +43,12 @@
         </picture>
         <div class="sky" aria-hidden="true"></div>
         <div class="stars" aria-hidden="true"></div>
+        <div class="atlas" aria-hidden="true">
+          <div class="world"></div>
+          <div class="brazil"></div>
+          <div class="state"></div>
+          <div class="origin"></div>
+        </div>
         <div class="cloud cloud-far" aria-hidden="true"></div>
         <div class="cloud cloud-mid" aria-hidden="true"></div>
         <div class="cloud cloud-near" aria-hidden="true"></div>
@@ -73,9 +81,14 @@
         <div class="copy">
           <p class="location"><span></span>Acima de São Paulo</p>
           <h2 id="cloud-title">Conectando sua voz ao ritmo do mundo.</h2>
-          <a class="credit" href="media/credits.txt" lang="en">Photo: Thomas Bresson · CC BY 3.0</a>
+          <a class="credit" href="media/credits.txt" lang="en">© Marek Slusarczyk · Thomas Bresson · CC BY 3.0</a>
         </div>
       </section>
+      <div class="ascent">
+        <p class="waypoint"><span>Estado de São Paulo</span></p>
+        <p class="waypoint"><span>Brasil</span></p>
+        <p class="waypoint"><span>América do Sul</span></p>
+      </div>
       </div>
       <section class="scene scene-orbit" id="orbita" tabindex="-1" aria-labelledby="orbit-title">
         <div class="orbit-fallback" role="img" aria-label="Globo terrestre centrado em São Paulo"></div>
@@ -85,6 +98,7 @@
           <p class="pilot-state">Piloto corporativo · em desenvolvimento</p><p>Conheça a proposta de inglês corporativo baseada em situações reais de trabalho. Manifeste interesse no piloto SPLA.</p>
           <div class="globe-actions" role="group" aria-label="Globo terrestre centrado em São Paulo" hidden>
             <p>Arraste na horizontal ou use os botões para girar o globo.</p>
+            <p class="routes-note">Conexões ilustrativas de São Paulo com capitais mundiais.</p>
             <div class="globe-buttons">
               <button type="button" data-turn="-1" aria-label="Girar para a esquerda">←</button>
               <button type="button" data-turn="0">Voltar a São Paulo</button>
@@ -105,7 +119,7 @@
       <picture class="entrada__poster" aria-hidden="true">
         <source media="(min-width: 800px) and (orientation: landscape)" srcset="../assets/media/entrada-v2-poster-wide.jpg">
         <source media="(min-width: 800px)" srcset="../assets/media/entrada-v2-poster-1080.jpg">
-        <img src="../assets/media/entrada-v2-poster-720.jpg" alt="" width="720" height="1280">
+        <img src="../assets/media/entrada-v2-poster-720.jpg" fetchpriority="high" decoding="sync" alt="" width="720" height="1280">
       </picture>
       <video class="entrada__vid" muted playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
       <div class="entrada__veil" aria-hidden="true"></div>
