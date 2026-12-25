@@ -266,7 +266,7 @@ async function conferir(browser, base, pagina, tela) {
       /* O cabeçalho e o botão da Marie flutuam por cima do conteúdo: são medidos à parte, no topo e com a página rolada. */
       const soltos = estado.so ? [] : ['.top', '.sophia-fab'];
       const partes = [{ so: estado.so || null, esconder: soltos }];
-      if (estado.nome === 'como abre') partes.push({ so: '.top', esconder: [] }, { so: '.top', esconder: [], rolar: 600 });
+      if (estado.nome === 'como abre') partes.push({ so: '.top', esconder: [] }, { so: '.top', esconder: [], rolar: 600 }, { so: '.sophia-fab', esconder: [] });
       for (const parte of partes) {
         /* O cabeçalho se esconde ao descer: desce um pouco mais e volta, para ele aparecer. */
         const rolado = await page.evaluate(async (y) => {
