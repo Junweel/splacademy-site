@@ -1,0 +1,41 @@
+Nuvens / Clouds © Thomas Bresson (ComputerHotline) — CC BY 3.0
+https://creativecommons.org/licenses/by/3.0/
+Recorte, cor, máscara alfa e compressão / Crop, color, alpha mask and compression.
+SHA-256 dos originais / Original SHA-256
+far https://commons.wikimedia.org/wiki/File:2013-05-19_15-04-20-nuages.jpg db25329285e7dbc3e1c346ce95ee0764341a8d38d12876fc2799b3e2752c7369
+mid https://commons.wikimedia.org/wiki/File:2013-05-25_13-22-24-nuages.jpg 9ff1f244b8b64daac2420fd68976b577844dd27e0ebb1a403161e95a10b54b17
+near https://commons.wikimedia.org/wiki/File:2013-05-25_19-49-39-nuages.jpg 3f79208ca1cb521762d348e638d09853a2c7bbb0868707cc0042dee7606f4342
+
+Skyline © Marek Ślusarczyk (Marek Slusarczyk), CC BY 3.0
+https://creativecommons.org/licenses/by/3.0/
+https://commons.wikimedia.org/wiki/File:018_Sao_Paulo_cityscape_in_Brazil_-_aerial_photo_of_Sao_Paulo.jpg
+Tratamento de cor para o crepúsculo e redução / Dusk color grade and resizing.
+
+Terra / Earth — NASA/Goddard Space Flight Center, public domain (USA)
+https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg
+Limites / Boundaries — Natural Earth, public domain
+https://www.naturalearthdata.com/about/terms-of-use/
+https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
+ne_10m_admin_1_states_provinces · ne_50m_admin_0_countries
+Projeção em perspectiva, cor e contornos / Perspective projection, color and outlines.
+
+Ato I / Act I — V5
+Foto noturna da Grande São Paulo / São Paulo at night, NASA, ISS Expedition 67
+https://commons.wikimedia.org/wiki/File:ISS-67_City_lights_of_S%C3%A3o_Paulo,_Brazil.jpg
+Luzes da Terra / Earthlights DMSP — NASA GSFC & NOAA NGDC
+Data: Marc Imhoff, Christopher Elvidge. Image: Craig Mayhew, Robert Simmon.
+https://commons.wikimedia.org/wiki/File:Earthlights_dmsp.jpg
+Ambos em domínio público nos EUA / Both public domain in the US.
+Recorte, cor, projeção orbital e composição / Crop, grade, orbital projection and compositing.
+Abertura, marca e assinatura / Opening, brand and signature — SPLA project files:
+assets/media/cidade-loop.mp4, entrada-16x9.mp4, entrada-9x16.mp4
+assets/img/brand/logo-horizontal.svg
+Ativos institucionais para revisão privada. Direitos comerciais pendentes.
+Institutional assets for private review. Commercial rights pending.
+O horizonte de Marek Slusarczyk pertence à V4 / Marek Slusarczyk skyline used in V4.
+fa4d5790b46eee73893efd42a92dce82c25bdeef417dc3f56423102bceb886ba  Earthlights_dmsp.jpg
+fd7344ee07922a9279a636895261a1f15260258744663ee74ec01cbe44b08c93  ISS-67_City_lights_of_S%C3%A3o_Paulo,_Brazil.jpg
+52315cfa95c577d1b4d9b0f8125f556248e65ba0c1d0da2a5344fa19355bf0ee  5.jpg
+e38957ed3999348670d7855569a1e6775a1b2ca789d74f15b04912889d116219  9.jpg
+22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5  states.json
+3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb  countries.json

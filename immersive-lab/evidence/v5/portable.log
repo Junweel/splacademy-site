@@ -1,0 +1,10 @@
+skip OK
+escape OK
+reduced OK
+save OK
+change OK
+failure OK
+portrait OK
+deep OK
+index.html 390 drag, keyboard, reset, context loss/restore, reduced motion, resize OK
+en.html 1440 drag, keyboard, reset, context loss/restore, reduced motion, resize OK

@@ -1,0 +1,3 @@
+156.0.8078.79
+pt-390-844-normal {"lcp":21584,"cls":0,"openingLcp":9272,"frames":925,"over50":0,"p95":17,"max":50,"bytes":4284797,"issues":[],"errors":[]}
+pt-1440-900-normal {"lcp":22208,"cls":0,"openingLcp":9412,"frames":545,"over50":10,"p95":50,"max":100,"bytes":5451621,"issues":[],"errors":[]}
