@@ -898,7 +898,7 @@ $$('[data-cphint]').forEach(button => {
   const area = $('[data-cpmask]', button.closest('.cp'));
   button.addEventListener('click', () => {
     const open = area.classList.toggle('is-open'); button.setAttribute('aria-expanded', open);
-    button.textContent = open ? 'Ocultar os recursos' : 'Mostrar os recursos do Crachá SPLA';
+    button.textContent = open ? 'Ocultar os recursos' : 'Mostrar os recursos do ID Badge';
   });
 });
 /* Botões acessíveis navegam pelo mesmo carrossel nativo e indicam a tela atual. */
