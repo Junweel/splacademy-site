@@ -17,7 +17,7 @@
 <link rel="preload" href="assets/fonts/source-sans-3-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=2026.11.22-dusk-1">
-<link rel="stylesheet" href="assets/css/theme-v4.css?v=2026.12.13-ciencia">
+<link rel="stylesheet" href="assets/css/theme-v4.css?v=2026.12.25-legivel">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SPLA · São Paulo Languages Academy">
 <meta property="og:locale" content="pt_BR">
@@ -44,7 +44,7 @@
   </picture>
   <video class="entrada__vid" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
   <div class="entrada__veil" aria-hidden="true"></div>
-  <div class="entrada__brand" aria-hidden="true"><img class="entrada__logo" src="assets/img/brand/logo-horizontal.svg" alt="" width="420" height="130"></div>
+  <div class="entrada__brand" aria-hidden="true"><span class="entrada__logo logo__box"><img src="assets/img/brand/logo-sem-ponto.svg" alt="" width="420" height="117"><i class="logo__dot"></i></span></div>
   <button class="entrada__skip" type="button" aria-label="Pular a abertura">Pular</button>
 </div>
 <script>
@@ -103,7 +103,7 @@
   function flyLogo() {
     var mark = document.querySelector('.top .logo__mark');
     var top = document.querySelector('.top');
-    var img = brand.querySelector('img');
+    var img = brand.querySelector('.entrada__logo');
     if (!mark || !img) return;
     var a = img.getBoundingClientRect(), b = mark.getBoundingClientRect();
     if (!a.width || !b.width) return;
@@ -199,7 +199,7 @@
 <div class="progress" aria-hidden="true"><i></i></div>
 <header class="top">
   <div class="wrap top__in">
-    <a class="logo" href="./"><img class="logo__mark" src="assets/img/brand/logo-horizontal.svg" alt="São Paulo Languages Academy" width="280" height="87"></a>
+    <a class="logo" href="./"><span class="logo__box"><img class="logo__mark" src="assets/img/brand/logo-sem-ponto.svg" alt="São Paulo Languages Academy" width="280" height="78"><i class="logo__dot" aria-hidden="true"></i></span></a>
     <nav class="nav" aria-label="Principal"><ul><li><a href="metodologia/">Metodologia</a></li><li><a href="trilhas/">Trilhas</a></li><li><a href="como-e-estudar/">Como é estudar</a></li><li><a href="empresas/">Para empresas</a></li><li><a href="sao-paulo/">São Paulo</a></li><li><a href="sobre/">Sobre</a></li><li><a href="contato/">Contato</a></li></ul></nav>
     <div class="top__end"><nav class="lang" aria-label="Idioma / Language"><a href="./" hreflang="pt-BR" lang="pt-BR" aria-current="true">PT</a><a href="en/" hreflang="en" lang="en" aria-label="EN: English version in preparation, limited preview" title="English version in preparation (limited preview)">EN<small class="lang__tag" aria-hidden="true">prévia</small></a></nav><a class="btn" href="contato/#diagnostico">Fazer diagnóstico</a>
     <button class="burger" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
@@ -665,7 +665,7 @@
   <div class="wrap">
     <p class="foot__big" aria-hidden="true" data-foot-big>São Paulo · Tamo junto ·</p>
     <div class="foot__grid">
-      <div><a class="logo" href="./"><img class="logo__mark" src="assets/img/brand/logo-horizontal.svg" alt="São Paulo Languages Academy" width="280" height="87"></a><p>Escola de idiomas nascida em São Paulo. Inglês primeiro, outros idiomas em seguida. Você aprende o idioma do seu trabalho e sai falando.</p></div>
+      <div><a class="logo" href="./"><span class="logo__box"><img class="logo__mark" src="assets/img/brand/logo-sem-ponto.svg" alt="São Paulo Languages Academy" width="280" height="78"><i class="logo__dot" aria-hidden="true"></i></span></a><p>Escola de idiomas nascida em São Paulo. Inglês primeiro, outros idiomas em seguida. Você aprende o idioma do seu trabalho e sai falando.</p></div>
       <div><h2>O site</h2><ul><li><a href="metodologia/">Metodologia</a></li><li><a href="trilhas/">Trilhas</a></li><li><a href="como-e-estudar/">Como é estudar</a></li><li><a href="empresas/">Para empresas</a></li><li><a href="sao-paulo/">São Paulo</a></li><li><a href="sobre/">Sobre</a></li><li><a href="contato/">Contato</a></li></ul></div>
       <div><h2>Mais</h2><ul><li><a href="contato/#faq">Perguntas frequentes</a></li><li><a href="#marie" data-open-sophia>Pergunte à Marie</a></li><li><a href="privacidade/">Política de Privacidade</a></li></ul></div>
       <div><h2>Fale com a gente</h2><ul><li><a href="mailto:contact@splacademy.com.br">contact@splacademy.com.br</a></li><li><a href="https://wa.me/5511981783554?text=Oi%2C%20SPLA!%20Quero%20come%C3%A7ar." target="_blank" rel="noopener">WhatsApp +55 11 9 8178-3554</a></li><li><span>São Paulo, SP</span></li></ul></div>
