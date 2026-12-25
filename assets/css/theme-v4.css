@@ -673,3 +673,33 @@ tbody th { color: #F5C518; }
 .lang a[hreflang="en"] { display: inline-flex; align-items: baseline; gap: 3px; }
 .lang__tag { font-size: .58em; font-weight: 600; letter-spacing: .02em; text-transform: lowercase; opacity: .8; }
 .notice-limited { max-width: 40rem; margin: 0 auto 18px; padding: 10px 14px; border-radius: 10px; background: rgba(245, 197, 24, .14); border: 1px solid rgba(245, 197, 24, .45); font-size: .95rem; }
+
+/* Keep the original constellation and its light animation readable throughout. */
+.constel.is-live .constel__nodes li {
+  opacity: 1;
+  background: #152033;
+  color: #f3ebdd;
+  border-color: color-mix(in srgb, #f5c518 calc(var(--lit, 0) * 100%), #465268);
+}
+.constel:not(.is-live) .constel__nodes li {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* The expanded badge uses the content's height, including at text zoom. */
+.cp-show.is-open { min-height: 0; }
+.cp-show.is-open .cp-show__features {
+  position: relative;
+  overflow: visible;
+  -webkit-mask: none;
+  mask: none;
+}
+.cp-show.is-open .cp-show__base,
+.cp-show.is-open .cp-show__ring { display: none; }
+@media (hover: none) {
+  .cp-hint-row > span, .cp-show__ring { display: none; }
+  .cp-show:not(.is-open) .cp-show__features { visibility: hidden; }
+}
+@media (max-width: 480px) {
+  .cp-show.is-open .cp-show__features { grid-template-columns: 1fr; }
+}

@@ -747,6 +747,7 @@ if (fab && panel && FAQ.length) {
 /* ---------- v2 · constelação de métodos (Feita por gente) ---------- */
 $$('[data-constel]').forEach(c => {
   const svg = $('.constel__lines', c), nodes = $$('.constel__nodes li', c), NS = 'http://www.w3.org/2000/svg';
+  if (!FINE || reduced()) return;
   c.classList.add('is-live'); if (FINE) c.classList.add('is-fine');
   // posições: três anéis elípticos ao redor do núcleo, recalculadas em px e presas às bordas
   const per = Math.ceil(nodes.length / 3);
@@ -896,9 +897,8 @@ $$('[data-cpmask]').forEach(area => {
 $$('[data-cphint]').forEach(button => {
   const area = $('[data-cpmask]', button.closest('.cp'));
   button.addEventListener('click', () => {
-    const open = area.classList.toggle('is-open'); button.setAttribute('aria-pressed', open);
+    const open = area.classList.toggle('is-open'); button.setAttribute('aria-expanded', open);
     button.textContent = open ? 'Ocultar os recursos' : 'Mostrar os recursos do Crachá SPLA';
-    button.setAttribute('aria-controls', 'cartao-paulista');
   });
 });
 /* Botões acessíveis navegam pelo mesmo carrossel nativo e indicam a tela atual. */
