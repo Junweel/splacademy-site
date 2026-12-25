@@ -462,6 +462,7 @@ th { background: #10192A; color: #C5D0DE; }
   width: 6.4%;
   aspect-ratio: 1;
   background: #FFD500;
+  color: #1A1408;
 }
 @keyframes siin-ponto {
   0% { opacity: 0; translate: 0 365%; }
