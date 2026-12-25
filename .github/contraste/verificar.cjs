@@ -9,6 +9,9 @@
  *
  *   node .github/contraste/verificar.cjs [--pasta <site>] [--json <arquivo>]
  *
+ * Na primeira vez: npm install --prefix .github/contraste --no-save --no-package-lock playwright@1.63.0
+ *                   npx --prefix .github/contraste playwright install chromium
+ *
  * Mínimos (WCAG 2.2 AA, os mesmos do Brandbook): 4,5 no texto normal, 3 no grande.
  */
 const http = require('http');
@@ -46,7 +49,10 @@ function servidor() {
   const s = http.createServer((req, res) => {
     let p = path.normalize(path.join(ROOT, decodeURIComponent(req.url.split('?')[0])));
     if (p !== ROOT && !p.startsWith(ROOT + path.sep)) { res.writeHead(403); return res.end(); }
+    /* Só o site: nada de pasta oculta (.git) nem de atalho que aponte para fora. */
+    if (path.relative(ROOT, p).split(path.sep).some((n) => n.startsWith('.'))) { res.writeHead(403); return res.end(); }
     if (fs.existsSync(p) && fs.statSync(p).isDirectory()) p = path.join(p, 'index.html');
+    if (fs.existsSync(p) && !fs.realpathSync(p).startsWith(fs.realpathSync(ROOT) + path.sep)) { res.writeHead(403); return res.end(); }
     fs.readFile(p, (err, data) => {
       if (err) { res.writeHead(404); return res.end(); }
       res.writeHead(200, { 'content-type': MIME[path.extname(p).toLowerCase()] || 'application/octet-stream' });
@@ -210,8 +216,14 @@ async function comparar({ b64, itens }) {
   const lum = (r, gg, b) => 0.2126 * lin(r) + 0.7152 * lin(gg) + 0.0722 * lin(b);
   return itens.map((it) => {
     const a = it.cor[3] * it.op;
-    const cs = [];
-    for (const c of it.caixas) {
+    /* Mede em trechos de umas seis letras: um pedaço ilegível não se dilui no resto da frase. */
+    const trechos = it.caixas.flatMap((c) => {
+      const n = Math.max(1, Math.round(c.w / (it.px * 3)));
+      return Array.from({ length: n }, (_, i) => ({ ...c, x: c.x + (c.w / n) * i, w: c.w / n }));
+    });
+    const piores = [];
+    for (const c of trechos) {
+      const cs = [];
       const x = Math.max(0, Math.round(c.x)), y = Math.max(0, Math.round(c.y));
       const w = Math.min(cv.width - x, Math.round(c.w)), h = Math.min(cv.height - y, Math.round(c.h));
       if (w < 1 || h < 1) continue;
@@ -223,11 +235,12 @@ async function comparar({ b64, itens }) {
         const k = lum(r, gg, b);
         cs.push([(Math.max(f, k) + 0.05) / (Math.min(f, k) + 0.05), r, gg, b]);
       }
+      /* 15% piores pontos do trecho: pega a faixa clara de uma foto sem reprovar por um pixel de borda. */
+      cs.sort((p, q) => p[0] - q[0]);
+      piores.push(cs[Math.floor(cs.length * 0.15)]);
     }
-    if (!cs.length) return null;
-    cs.sort((p, q) => p[0] - q[0]);
-    /* 15% piores pontos: pega a faixa clara de uma foto sem reprovar por um pixel de borda. */
-    const p = cs[Math.floor(cs.length * 0.15)];
+    if (!piores.length) return null;
+    const p = piores.reduce((m, q) => (q[0] < m[0] ? q : m));
     const grande = it.px >= 24 || (it.px >= 18.66 && it.peso >= 700);
     const hex = (v) => '#' + v.map((n) => Math.round(n).toString(16).padStart(2, '0')).join('');
     return { onde: it.onde, texto: it.texto, contraste: Math.floor(p[0] * 100) / 100, minimo: grande ? 3 : 4.5, letra: hex(it.cor.slice(0, 3)) + (a < 0.995 ? ` a ${Math.round(a * 100)}%` : ''), fundo: hex(p.slice(1)) };
@@ -250,19 +263,28 @@ async function conferir(browser, base, pagina, tela) {
         for (let y = 0; y < document.body.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise((r) => { setTimeout(r, 40); }); }
         scrollTo(0, 0); await new Promise((r) => { setTimeout(r, 150); });
       });
-      /* O cabeçalho e o botão da Marie flutuam por cima do conteúdo: são medidos no topo, uma vez. */
+      /* O cabeçalho e o botão da Marie flutuam por cima do conteúdo: são medidos à parte, no topo e com a página rolada. */
       const soltos = estado.so ? [] : ['.top', '.sophia-fab'];
       const partes = [{ so: estado.so || null, esconder: soltos }];
-      if (estado.nome === 'como abre') partes.push({ so: '.top', esconder: [] });
+      if (estado.nome === 'como abre') partes.push({ so: '.top', esconder: [] }, { so: '.top', esconder: [], rolar: 600 });
       for (const parte of partes) {
+        /* O cabeçalho se esconde ao descer: desce um pouco mais e volta, para ele aparecer. */
+        const rolado = await page.evaluate(async (y) => {
+          const ir = async (v) => { scrollTo({ top: v, behavior: 'instant' }); await new Promise((r) => { setTimeout(r, 150); }); };
+          if (y) await ir(y + 200);
+          await ir(y);
+          if (y && document.querySelector('.top').getBoundingClientRect().top < 0) throw new Error('O cabeçalho não apareceu com a página rolada.');
+          return scrollY;
+        }, parte.rolar || 0);
         const st = await page.addStyleTag({ content: parte.esconder.length ? `${parte.esconder.join(',')}{visibility:hidden!important}${parte.esconder.map((s) => s + ' *').join(',')}{visibility:hidden!important}` : '/**/' });
         const brutos = await page.evaluate(coletar, parte.so);
         const itens = brutos.filter((i) => !i.pseudo).concat(await page.evaluate(medirPseudos, brutos.filter((i) => i.pseudo)));
+        itens.forEach((i) => i.caixas.forEach((c) => { c.y -= rolado; }));
         const sem = await page.addStyleTag({ content: CSS_SEM_LETRAS });
         const png = await page.screenshot({ fullPage: !parte.so });
         const res = await page.evaluate(comparar, { b64: png.toString('base64'), itens });
         medidos += res.length;
-        res.filter((r) => r.contraste < r.minimo).forEach((r) => falhas.push({ pagina, tela: nome, estado: estado.nome, ...r }));
+        res.filter((r) => r.contraste < r.minimo).forEach((r) => falhas.push({ pagina, tela: nome, estado: rolado ? 'menu com a página rolada' : estado.nome, ...r }));
         await sem.evaluate((e) => e.remove()); await st.evaluate((e) => e.remove());
       }
     }
@@ -277,6 +299,7 @@ async function conferir(browser, base, pagina, tela) {
   const base = `http://127.0.0.1:${s.address().port}`;
   const browser = await chromium.launch();
   const fila = paginas(ROOT).flatMap((p) => TELAS.map((t) => [p, t]));
+  if (!fila.length) { await browser.close(); s.close(); throw new Error(`Nenhuma página encontrada em ${ROOT}.`); }
   const total = fila.length; const falhas = []; let medidos = 0;
   try {
     await Promise.all(Array.from({ length: 4 }, async () => {
