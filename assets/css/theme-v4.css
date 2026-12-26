@@ -349,12 +349,6 @@ html.intro-pending:not(.intro-go) .top .logo__dot { animation: none; opacity: 0;
   -webkit-mask: radial-gradient(var(--lr, 150px) circle at var(--lx, -300px) var(--ly, -300px), transparent 98%, #000 100%);
   mask: radial-gradient(var(--lr, 150px) circle at var(--lx, -300px) var(--ly, -300px), transparent 98%, #000 100%);
 }
-.constel { background: #10192A; border: 1px solid rgba(255, 255, 255, .06); }
-.constel__nodes li { background: #152033; color: #F3EBDD; }
-.fact { border-top-color: rgba(245, 197, 24, .45); }
-.fact__n, .fact p { color: #F3EBDD; }
-.fact__n { color: #F5C518; }
-.constel__lines line { stroke: rgba(245, 197, 24, .35); }
 
 .pledge { background: #0C1422; border: 1px solid rgba(245, 197, 24, .18); }
 .pledge::after { display: none; }
@@ -744,18 +738,6 @@ tbody th { color: #F5C518; }
 .lang a[hreflang="en"] { display: inline-flex; align-items: center; gap: 3px; }
 .lang__tag { font-size: .58em; font-weight: 600; letter-spacing: .02em; text-transform: lowercase; opacity: .8; }
 .notice-limited { max-width: 40rem; margin: 0 auto 18px; padding: 10px 14px; border-radius: 10px; background: rgba(245, 197, 24, .14); border: 1px solid rgba(245, 197, 24, .45); font-size: .95rem; }
-
-/* Keep the original constellation and its light animation readable throughout. */
-.constel.is-live .constel__nodes li {
-  opacity: 1;
-  background: #152033;
-  color: #f3ebdd;
-  border-color: color-mix(in srgb, #f5c518 calc(var(--lit, 0) * 100%), #465268);
-}
-.constel:not(.is-live) .constel__nodes li {
-  max-width: 100%;
-  white-space: normal;
-}
 
 /* The expanded badge uses the content's height, including at text zoom. */
 .cp-show.is-open { min-height: 0; }
