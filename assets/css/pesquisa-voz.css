@@ -1,0 +1,40 @@
+/* Da pesquisa à sua voz: animação em 4 momentos da seção "Feita por gente" (pesquisa-voz.js).
+   Cada fundo define a cor da letra na mesma regra (ver AGENTS.md). */
+.pq,.pq-frase{--am:#F5C518;--cr:#F3EBDD;--az:#D5DEE9;--card:#10192A;--pill:#152033}
+.pq,.pq *{box-sizing:border-box;min-width:0}
+.pq-frase{max-width:46rem;margin:28px 0 0;font-size:1.1rem;color:var(--az)}
+.pq-frase b{color:#F7F2E8}
+.pq__n,.pq__t{font-family:var(--display);color:#F7F2E8;margin:0}
+.pq:not(.is-on) :is(.pq__palco,.pq__info,.pq__ctl){display:none}
+.pq:not(.is-on) .pq__txt{padding-bottom:22px}
+.pq{background:var(--card);color:var(--cr);border:1px solid rgba(255,255,255,.07);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
+.pq__txt{padding:22px 20px 0;min-height:176px}
+.pq__n{font-size:clamp(3.4rem,15vw,6rem);font-weight:700;line-height:.95;letter-spacing:-.05em;color:var(--am)}
+.pq__t{font-size:1.35rem;line-height:1.2;margin:4px 0 6px}
+.pq__p{margin:0;color:var(--az);font-size:1rem;line-height:1.45}
+.pq__palco{position:relative;height:clamp(330px,94vw,440px);touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.pq__palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pq__tec button{position:absolute;transform:translate(-50%,-50%);width:124px;min-height:52px;padding:6px 8px;border-radius:26px;border:1px solid #465268;background:var(--pill);color:var(--cr);font:600 .9rem/1.15 "SPLA Sans",system-ui,sans-serif;cursor:pointer;animation:entra .5s both}
+.pq__tec button[aria-pressed=true]{background:var(--am);color:#1A1408;border-color:var(--am)}
+@keyframes entra{from{opacity:0}}
+.pq__info{margin:0 16px;padding:12px 16px;min-height:124px;border-radius:16px;background:var(--pill);color:var(--cr);line-height:1.4;font-size:1rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.pq__info b{font:600 1.15rem/1.25 var(--display);color:#F7F2E8}
+.pq__info span{color:var(--az)}
+.pq__info a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 18px;border-radius:999px;background:var(--am);color:#1A1408;font-weight:650;text-decoration:none}
+.pq__ctl{padding:14px 16px 16px}
+.pq__nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pq button:focus-visible,.pq a:focus-visible{outline:3px solid var(--cr);outline-offset:2px}
+.pq__nav button{min-height:48px;padding:10px 0 0;border:0;background:none;color:var(--az);font:600 .95rem/1.2 "SPLA Sans",system-ui,sans-serif;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.pq__nav i{display:block;width:100%;height:4px;border-radius:4px;background:#3A465C;overflow:hidden}
+.pq__nav i::after{content:"";display:block;height:100%;background:var(--am);transform:scaleX(var(--v,0));transform-origin:0 0}
+.pq__nav [aria-current]{color:#F7F2E8}
+.pq__bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pq__bts button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #465268;background:var(--card);color:var(--cr);font:600 .95rem "SPLA Sans",system-ui,sans-serif;cursor:pointer}
+@media(min-width:900px){
+ .pq{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr auto auto}
+ .pq__txt{padding:40px 12px 0 36px}.pq__t{font-size:1.8rem}.pq__p{font-size:1.1rem;max-width:26rem}
+ .pq__palco{grid-column:2;grid-row:1/4;height:560px}
+ .pq__info{margin:0 12px 0 36px}.pq__ctl{padding:18px 12px 32px 36px}
+ .pq__tec button{width:164px;font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){.pq__tec button{animation:none}}
