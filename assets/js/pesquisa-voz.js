@@ -4,7 +4,7 @@ document.querySelectorAll('[data-pq]').forEach(box => {
   const $ = s => box.querySelector(s), palco = $('[data-palco]'), cv = $('canvas'), g = cv.getContext('2d');
   const tec = $('[data-tec]'), info = $('[data-info]'), nav = $('[data-nav]'), bPlay = $('[data-play]'), bSom = $('[data-som]');
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
-  let quieto = RM.matches;                       // movimento reduzido: tudo responde ao toque, sem deslocamento
+  let quieto = RM.matches; // pausado ou com movimento reduzido: tudo responde ao toque, sem deslocamento
   const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 
   /* ---- conteúdo ---- */
@@ -124,9 +124,9 @@ document.querySelectorAll('[data-pq]').forEach(box => {
   nav.innerHTML = CENAS.map(c => `<button type="button"><i></i>${c.nav}</button>`).join('');
   [...nav.children].forEach((b, i) => b.addEventListener('click', () => { parar(); ir(i); nota(i * 2 + 1); }));
   const barra = () => [...nav.children].forEach((b, i) => b.style.setProperty('--v', i < cena ? 1 : i > cena ? 0 : auto ? clamp(tc / CENAS[cena].s, 0, 1) : 1));
-  const pintar = () => { bPlay.textContent = quieto ? 'Ativar movimento' : auto ? 'Pausar' : 'Reproduzir'; info.setAttribute('aria-live', auto ? 'off' : 'polite'); };
+  const pintar = () => { bPlay.textContent = !quieto ? 'Pausar' : RM.matches ? 'Ativar movimento' : 'Reproduzir'; info.setAttribute('aria-live', auto ? 'off' : 'polite'); };
   const parar = () => { if (auto) { auto = false; pintar(); barra(); } };
-  bPlay.addEventListener('click', () => { if (quieto) { quieto = false; auto = true; fala = false; tc = 0; } else auto = !auto; pintar(); barra(); ligar(); });
+  bPlay.addEventListener('click', () => { if (quieto) { quieto = false; auto = true; fala = false; tc = 0; } else { quieto = true; auto = false; vira = 0; quadro(); } pintar(); barra(); ligar(); });
 
   /* ---- som (mesma escala suave do site) ---- */
   const KEY = 'spla-fx'; let som = !RM.matches, ac, ult = 0; // mesma preferência dos sons da rede
@@ -147,7 +147,7 @@ document.querySelectorAll('[data-pq]').forEach(box => {
     if (cena === 0) perto(); if (cena === 3) { if (!quieto) fala = false; nota(Math.round(dedo.x / W * 8)); } if (cena === 1) nota(Math.round(dedo.y / H * 8)); if (quieto) quadro(); });
   palco.addEventListener('pointermove', e => { const mouse = e.pointerType === 'mouse'; if (!dedo.on && !mouse) return; pos(e); if (dedo.on && Math.hypot(dedo.x - dedo.dx, dedo.y - dedo.dy) > 12) dedo.foi = true;
     if (cena === 1) dedo.f = 1; if (dedo.on) { if (cena === 0) perto(); if (cena === 1 || cena === 3) nota(Math.round((dedo.x / W + dedo.y / H) * 5)); } if (quieto) quadro(); });
-  const solta = e => { if (!dedo.on) return; dedo.on = false; if (cena === 1 && !dedo.foi && e.type === 'pointerup' && !vira && !quieto) vira = .001; if (cena === 3) { fala = true; [0, 3, 6].forEach((n, i) => setTimeout(() => nota(n), i * 130)); } };
+  const solta = e => { if (!dedo.on) return; dedo.on = false; if (cena === 1 && !dedo.foi && e.type === 'pointerup' && !vira && !quieto) vira = .001; if (cena === 3) { fala = true; if (quieto) quadro(); [0, 3, 6].forEach((n, i) => setTimeout(() => nota(n), i * 130)); } };
   addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
   palco.addEventListener('pointerleave', () => { if (!dedo.on) dedo.f = 0; });
 
