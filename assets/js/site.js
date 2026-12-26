@@ -816,28 +816,32 @@ if (FINE && !reduced()) $$('.trio-real__cast').forEach(box => {
 /* ---------- v2 · rede de orquestração (camada humana ↔ tecnologia) ---------- */
 $$('[data-orq]').forEach(box => {
   const cv = $('canvas', box), ctx = cv.getContext('2d'), H = $$('.orq__col--h li', box), T = $$('.orq__col--t li', box);
-  let W = 0, Hh = 0, dpr = 1, A = [], B = [], hub = [0, 0], pulses = [], vis = false, last = 0;
+  let W = 0, Hh = 0, dpr = 1, A = [], B = [], hub = [0, 0], pulses = [], vis = false, last = 0, narrow = false;
   const layout = () => {
     const r = box.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; Hh = r.height;
     cv.width = W * dpr; cv.height = Hh * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     A = H.map(li => { const q = li.getBoundingClientRect(); return [q.right - r.left, q.top - r.top + q.height / 2]; });
     B = T.map(li => { const q = li.getBoundingClientRect(); return [q.left - r.left, q.top - r.top + q.height / 2]; });
-    hub = [W / 2, Hh / 2];
+    // centro no meio do vão livre entre as colunas: um rótulo comprido nunca cobre as linhas
+    const l = Math.max(...A.map(p => p[0])), r2 = Math.min(...B.map(q => q[0]));
+    hub = [(l + r2) / 2, Hh / 2];
+    narrow = W < 600;
   };
   const curve = (p, q, t) => { const cx = (p[0] + q[0]) / 2, x = (1 - t) ** 3 * p[0] + 3 * (1 - t) ** 2 * t * cx + 3 * (1 - t) * t * t * cx + t ** 3 * q[0], y = (1 - t) ** 3 * p[1] + 3 * (1 - t) ** 2 * t * p[1] + 3 * (1 - t) * t * t * q[1] + t ** 3 * q[1]; return [x, y]; };
   const path = (p, q) => { const cx = (p[0] + q[0]) / 2; ctx.moveTo(p[0], p[1]); ctx.bezierCurveTo(cx, p[1], cx, q[1], q[0], q[1]); };
   const draw = dt => {
     ctx.clearRect(0, 0, W, Hh);
-    ctx.strokeStyle = 'rgba(245,245,243,.12)'; ctx.lineWidth = 1; ctx.beginPath();
+    ctx.strokeStyle = narrow ? 'rgba(245,245,243,.26)' : 'rgba(245,245,243,.12)'; ctx.lineWidth = 1; ctx.beginPath();
     A.forEach(p => path(p, hub)); B.forEach(q => path(hub, q)); ctx.stroke();
     // hub: quadrado neutro (o amarelo fica só no logo)
     ctx.strokeStyle = 'rgba(245,245,243,.7)'; ctx.strokeRect(hub[0] - 9, hub[1] - 9, 18, 18);
     ctx.fillStyle = 'rgba(245,245,243,.9)'; ctx.fillRect(hub[0] - 3, hub[1] - 3, 6, 6);
     if (dt > 0 && Math.random() < dt * 5 && A.length) { const i = Math.random() * A.length | 0, j = Math.random() * B.length | 0; pulses.push({ i, j, t: 0 }); }
     ctx.fillStyle = '#F5F5F3';
-    pulses = pulses.filter(p => { p.t += dt * .45; if (p.t > 1) return false; const [x, y] = p.t < .5 ? curve(A[p.i], hub, p.t * 2) : curve(hub, B[p.j], (p.t - .5) * 2); ctx.globalAlpha = Math.sin(p.t * Math.PI); ctx.fillRect(x - 2, y - 2, 4, 4); ctx.globalAlpha = 1; return true; });
+    pulses = pulses.filter(p => { p.t += dt * .45; if (p.t > 1) return false; const [x, y] = p.t < .5 ? curve(A[p.i], hub, p.t * 2) : curve(hub, B[p.j], (p.t - .5) * 2); ctx.globalAlpha = Math.sin(p.t * Math.PI); const s = narrow ? 5 : 4; ctx.fillRect(x - s / 2, y - s / 2, s, s); ctx.globalAlpha = 1; return true; });
   };
   layout(); addEventListener('resize', () => { layout(); draw(0); }, { passive: true });
+  d.fonts?.ready.then(() => { layout(); draw(0); });
   if (reduced()) { draw(0); return; }
   const loop = now => { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (vis && !d.hidden) draw(dt); requestAnimationFrame(loop); };
   new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; if (vis) layout(); })).observe(box);
