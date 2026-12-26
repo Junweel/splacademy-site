@@ -109,6 +109,14 @@ if ('IntersectionObserver' in window && !reduced()) {
   $$('.reveal').forEach(el => io.observe(el));
 } else $$('.reveal').forEach(el => el.classList.add('in'));
 
+/* ---------- ponto do logo SIIN: sobe quando o logo está bem à vista ---------- */
+if ('IntersectionObserver' in window && !reduced()) $$('.siin-logo').forEach(l => {
+  const marcar = sobe => { l.classList.toggle('is-sobe', sobe); l.classList.toggle('is-espera', !sobe); };
+  marcar(false);
+  onView(l, (v, e) => { if (v && (!e || e.intersectionRatio >= .95)) marcar(true); }, { margin: '0px 0px -25% 0px', threshold: .95 });
+  onView(l, v => { if (!v) marcar(false); }); // saiu da tela: prepara para subir de novo
+});
+
 /* ---------- holofote do piso (hero/cta) ---------- */
 $$('[data-spot]').forEach(h => {
   let raf = 0;
