@@ -113,7 +113,7 @@ if ('IntersectionObserver' in window && !reduced()) {
 if ('IntersectionObserver' in window && !reduced()) $$('.siin-logo').forEach(l => {
   const marcar = sobe => { l.classList.toggle('is-sobe', sobe); l.classList.toggle('is-espera', !sobe); };
   marcar(false);
-  onView(l, v => { if (v) marcar(true); }, { margin: '0px 0px -25% 0px', threshold: .95 });
+  onView(l, (v, e) => { if (v && (!e || e.intersectionRatio >= .95)) marcar(true); }, { margin: '0px 0px -25% 0px', threshold: .95 });
   onView(l, v => { if (!v) marcar(false); }); // saiu da tela: prepara para subir de novo
 });
 
