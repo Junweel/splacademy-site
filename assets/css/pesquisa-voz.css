@@ -23,6 +23,7 @@
 .pq__info a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 18px;border-radius:999px;background:var(--am);color:#1A1408;font-weight:650;text-decoration:none}
 .pq__ctl{padding:14px 16px 16px}
 .pq__nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pq__palco:focus-visible{outline:3px solid var(--cr);outline-offset:-4px;border-radius:16px}
 .pq button:focus-visible,.pq a:focus-visible{outline:3px solid var(--cr);outline-offset:2px}
 .pq__nav button{min-height:48px;padding:10px 0 0;border:0;background:none;color:var(--az);font:600 .95rem/1.2 "SPLA Sans",system-ui,sans-serif;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px}
 .pq__nav i{display:block;width:100%;height:4px;border-radius:4px;background:#3A465C;color:var(--cr);overflow:hidden}

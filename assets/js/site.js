@@ -891,7 +891,7 @@ $$('[data-cptabs]').forEach(tabs => {
   nets.forEach(box => {
     const b = d.createElement('button'); b.type = 'button'; b.className = 'fx-toggle';
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span></span>';
-    b.addEventListener('click', () => { on = !on; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {} paint(); if (on) { unlocked = true; init(); ac.resume(); tone(4, 0); } });
+    b.addEventListener('click', () => { on = !on; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {} paint(); dispatchEvent(new CustomEvent('spla-fx', { detail: on })); if (on) { unlocked = true; init(); ac.resume(); tone(4, 0); } });
     (box.closest('.gente__grid') || box).insertAdjacentElement('afterend', b); btns.push(b);
     const fire = (e, el) => { const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; const n = el ? $$('li', box).indexOf(el) : Math.round(y * 8 + x * 3); tone(n, x * 2 - 1); };
     box.addEventListener('pointerover', e => { const li = e.target.closest && e.target.closest('li'); if (li && box.contains(li)) fire(e, li); });
@@ -900,6 +900,8 @@ $$('[data-cptabs]').forEach(tabs => {
     box.addEventListener('focusin', e => { const li = e.target.closest('li'); if (li) tone($$('li', box).indexOf(li), 0); });
   });
   paint();
+  addEventListener('spla-fx', e => { on = e.detail; paint(); });
+  addEventListener('storage', e => { if (e.key === KEY && e.newValue) { on = e.newValue === '1'; paint(); } });
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', m => { if (m.matches && saved === null) { on = false; paint(); } });
 })();
 })();

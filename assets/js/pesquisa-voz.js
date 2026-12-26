@@ -100,7 +100,8 @@ document.querySelectorAll('[data-pq]').forEach(box => {
   /* ---- botões das técnicas ---- */
   let cx = [];
   const centro = j => cx[j] || { x: W / 2, y: H / 2, w: 120, h: 50 };
-  tec.innerHTML = TEC.map((x, j) => `<button type="button" data-j="${j}" aria-pressed="false">${x[0]}</button>`).join('');
+  const botao = (pai, txt, barra) => { const b = document.createElement('button'); b.type = 'button'; if (barra) b.append(document.createElement('i')); b.append(txt); pai.append(b); return b; };
+  TEC.forEach(x => botao(tec, x[0]).setAttribute('aria-pressed', 'false'));
   const bt = [...tec.children];
   const posTec = () => bt.forEach((b, j) => { const c = j % 2, l = Math.floor(j / 2), x = W * (c ? .745 : .255), y = H * ([.17, .49, .81][l] + (c ? .045 : -.02)); b.style.left = x + 'px'; b.style.top = y + 'px'; cx[j] = { x, y, w: b.offsetWidth || 124, h: b.offsetHeight || 52 }; });
   bt.forEach((b, j) => b.addEventListener('click', () => { parar(); escolher(j); nota(j * 2); }));
@@ -117,11 +118,12 @@ document.querySelectorAll('[data-pq]').forEach(box => {
     cena = k; tc = 0; sel = -1; vira = 0; proxSel = 0; fala = k === 3 && quieto; const c = CENAS[k];
     $('[data-n]').textContent = c.n; $('[data-t]').textContent = c.t; $('[data-p]').textContent = c.p; dizer(c.dica, c.sub);
     if (k === 3) { const a = document.createElement('a'); a.href = 'contato/#diagnostico'; a.textContent = 'Fazer diagnóstico'; info.append(a); }
-    tec.hidden = k !== 2; bt.forEach(b => b.setAttribute('aria-pressed', 'false')); if (k === 2) posTec();
+    tec.hidden = k !== 2;
+    if (k === 0) { palco.tabIndex = 0; palco.setAttribute('role', 'group'); palco.setAttribute('aria-label', 'Pesquisadores: use as setas para ver os nomes'); } else ['tabindex', 'role', 'aria-label'].forEach(a => palco.removeAttribute(a)); bt.forEach(b => b.setAttribute('aria-pressed', 'false')); if (k === 2) posTec();
     [...nav.children].forEach((b, i) => { b.toggleAttribute('aria-current', i === k); if (i === k) b.setAttribute('aria-current', 'step'); }); barra();
     if (quieto) quadro();
   };
-  nav.innerHTML = CENAS.map(c => `<button type="button"><i></i>${c.nav}</button>`).join('');
+  CENAS.forEach(c => botao(nav, c.nav, true));
   [...nav.children].forEach((b, i) => b.addEventListener('click', () => { parar(); ir(i); nota(i * 2 + 1); }));
   const barra = () => [...nav.children].forEach((b, i) => b.style.setProperty('--v', i < cena ? 1 : i > cena ? 0 : auto ? clamp(tc / CENAS[cena].s, 0, 1) : 1));
   const pintar = () => { bPlay.textContent = !quieto ? 'Pausar' : RM.matches ? 'Ativar movimento' : 'Reproduzir'; info.setAttribute('aria-live', auto ? 'off' : 'polite'); };
@@ -138,7 +140,9 @@ document.querySelectorAll('[data-pq]').forEach(box => {
     [[1, 1], [.5, .35]].forEach(([m, q]) => { const o = ac.createOscillator(), z = ac.createGain(); o.frequency.value = ESC[((n % 9) + 9) % 9] * m; z.gain.value = q; o.connect(z); z.connect(v); o.start(h); o.stop(h + 1.4); });
   };
   const pSom = () => { bSom.textContent = som ? 'Som ligado' : 'Som desligado'; bSom.setAttribute('aria-pressed', som); };
-  bSom.addEventListener('click', () => { som = !som; try { localStorage.setItem(KEY, som ? '1' : '0'); } catch (e) {} pSom(); nota(4); });
+  bSom.addEventListener('click', () => { som = !som; try { localStorage.setItem(KEY, som ? '1' : '0'); } catch (e) {} pSom(); nota(4); dispatchEvent(new CustomEvent('spla-fx', { detail: som })); });
+  addEventListener('spla-fx', e => { som = e.detail; pSom(); });
+  addEventListener('storage', e => { if (e.key === KEY && e.newValue) { som = e.newValue === '1'; pSom(); } });
 
   /* ---- toque ---- */
   const pos = e => { const r = palco.getBoundingClientRect(); dedo.x = e.clientX - r.left; dedo.y = e.clientY - r.top; };
@@ -150,6 +154,12 @@ document.querySelectorAll('[data-pq]').forEach(box => {
   const solta = e => { if (!dedo.on) return; dedo.on = false; if (cena === 1 && !dedo.foi && e.type === 'pointerup' && !vira && !quieto) vira = .001; if (cena === 3) { fala = true; if (quieto) quadro(); [0, 3, 6].forEach((n, i) => setTimeout(() => nota(n), i * 130)); } };
   addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
   palco.addEventListener('pointerleave', () => { if (!dedo.on) dedo.f = 0; });
+
+  // teclado: as setas percorrem os nomes no momento "Pessoas"
+  palco.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (cena !== 0 || !d) return;
+    e.preventDefault(); parar(); const k = ORDEM.indexOf(sel - 30); escolher(30 + ORDEM[k < 0 ? 0 : (k + d + ORDEM.length) % ORDEM.length]); nota(sel);
+  });
 
   /* ---- tempo ---- */
   const avancar = dt => {
@@ -199,7 +209,7 @@ document.querySelectorAll('[data-pq]').forEach(box => {
   const ligar = () => { if (visivel && !quieto && !raf) { ant = performance.now(); raf = requestAnimationFrame(laco); } };
   new IntersectionObserver(es => { visivel = es[es.length - 1].isIntersecting; ligar(); }, { threshold: .15 }).observe(palco);
   new ResizeObserver(medir).observe(palco);
-  RM.addEventListener?.('change', () => { quieto = RM.matches; auto = !quieto; pintar(); ir(cena); ligar(); });
+  RM.addEventListener?.('change', () => { if (RM.matches && !quieto) { quieto = true; auto = false; vira = 0; quadro(); } pintar(); barra(); }); // mantém o momento e a escolha da pessoa
   document.fonts?.load('700 40px "SPLA Display"').then(() => W && amostrar());
   box.classList.add('is-on'); medir(); ir(0); pintar(); pSom();
 });
